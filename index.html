@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramesh Jeenanth | AI & Computer Science Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --bg-card: rgba(15, 23, 42, 0.78);
+            --accent-cyan: #00f2fe;
+            --accent-blue: #4facfe;
+            --accent-purple: #8b5cf6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        /* Background Neural Network Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Ambient Glow Blobs */
+        .glow-blob {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -2;
+            opacity: 0.3;
+        }
+        .blob-1 { top: -120px; left: -120px; background: var(--accent-purple); }
+        .blob-2 { bottom: -120px; right: -120px; background: var(--accent-cyan); }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(6, 9, 19, 0.85);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .logo {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.35rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-cv-btn {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-cv-btn:hover {
+            background: rgba(0, 242, 254, 0.15);
+        }
+
+        /* Hero Split Section */
+        .hero {
+            min-height: 92vh;
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.85fr;
+            align-items: center;
+            gap: 50px;
+            padding: 60px 8%;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            padding: 7px 16px;
+            border-radius: 50px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.35);
+            color: var(--accent-cyan);
+            margin-bottom: 22px;
+            letter-spacing: 0.8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 14px;
+            letter-spacing: -1px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00f2fe, #4facfe, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typing-container {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.2rem;
+            color: var(--accent-cyan);
+            margin-bottom: 22px;
+            min-height: 30px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: var(--accent-cyan);
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #00f2fe, #4facfe);
+            color: #060913;
+            box-shadow: 0 0 22px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 32px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-cv {
+            background: linear-gradient(90deg, #8b5cf6, #6366f1);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .btn-cv:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-glass {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-glass:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Increased Profile Image Styling */
+        .hero-image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .profile-ring {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), #ec4899);
+            box-shadow: 0 0 45px rgba(0, 242, 254, 0.28);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .profile-ring:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 60px rgba(139, 92, 246, 0.45);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center top;
+            border: 4px solid var(--bg-dark);
+            display: block;
+        }
+
+        .floating-tag {
+            position: absolute;
+            bottom: 10px;
+            right: -10px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid var(--accent-cyan);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--text-main);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Stats Strip */
+        .stats-bar {
+            max-width: 1250px;
+            margin: 0 auto 30px;
+            padding: 0 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 4px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 85px 8%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 45px;
+        }
+
+        .section-subtitle {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-cyan);
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .glass-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 242, 254, 0.45);
+        }
+
+        /* About & Education Grid */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .edu-badge {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.18);
+            color: #c4b5fd;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 14px;
+        }
+
+        .focus-list {
+            list-style: none;
+            margin-top: 18px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .focus-list li {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .focus-list li::before {
+            content: '▹';
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        /* Core Focus Areas */
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 35px;
+        }
+
+        .focus-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .focus-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .skill-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--accent-cyan);
+        }
+
+        .skill-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-glass);
+            padding: 6px 13px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            transition: 0.2s;
+        }
+
+        .pill:hover {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Project Filters */
+        .filter-btns {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: rgba(0, 242, 254, 0.15);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 26px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .project-category {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.76rem;
+            color: var(--accent-purple);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 14px;
+        }
+
+        .project-highlights {
+            list-style: none;
+            margin-bottom: 18px;
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+
+        .project-highlights li {
+            margin-bottom: 5px;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .project-highlights li::before {
+            content: '•';
+            color: var(--accent-cyan);
+            position: absolute;
+            left: 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.08);
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        .repo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .repo-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Contact Section */
+        .contact-box {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 10px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            cursor: pointer;
+            font-size: 0.94rem;
+        }
+
+        .social-card:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 242, 254, 0.1);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-glass);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 40px;
+            }
+            .hero-image-container {
+                order: -1;
+            }
+            .hero-desc {
+                margin: 0 auto 30px;
+            }
+            .hero-btns {
+                justify-content: center;
+            }
+            .profile-ring {
+                width: 210px;
+                height: 210px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.7rem;
+            }
+            nav ul {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">&lt;Ramesh Jeenanth&gt;</div>
+        <div class="nav-right">
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Tech Stack</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="nav-cv-btn">Resume ↓</a>
+        </div>
+    </nav>
+
+    <!-- Hero Split Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="badge">
+                <span class="status-dot"></span> OPEN TO AI & SOFTWARE INTERNSHIPS • JAFFNA, SL
+            </div>
+            <h1>Hi, I'm <span class="gradient-text">Ramesh Jeenanth</span></h1>
+            <div class="typing-container">
+                <span id="typed-text"></span><span class="cursor">&nbsp;</span>
+            </div>
+            <p class="hero-desc">
+                2nd Year Undergraduate pursuing <strong>BSc (Hons) in Computer Science with Artificial Intelligence</strong> at NIBM, Sri Lanka. Specialized in building computer vision biometrics, RAG-powered AI platforms, and autonomous IoT robotics.
+            </p>
+            <div class="hero-btns">
+                <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="btn btn-cv">📄 Download CV (PDF)</a>
+                <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+                <a href="https://github.com/JeenanthR" target="_blank" class="btn btn-glass">GitHub ↗</a>
+            </div>
+        </div>
+
+        <!-- Enlarged Profile Picture -->
+        <div class="hero-image-container">
+            <div class="profile-ring">
+                <img src="Profile.png" alt="Ramesh Jeenanth" class="profile-img" onerror="this.src='https://via.placeholder.com/260?text=Ramesh+Jeenanth'">
+                <div class="floating-tag">CS + AI @ NIBM</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Highlights Bar -->
+    <div class="stats-bar reveal">
+        <div class="stat-item">
+            <div class="stat-number">2nd Year</div>
+            <div class="stat-label">BSc (Hons) CS with AI (Expected 2028)</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">3+ Systems</div>
+            <div class="stat-label">AI, IoT Robotics & Java Apps</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">6+ Languages</div>
+            <div class="stat-label">Python, Java, C++, JS, R & SQL</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">End-to-End</div>
+            <div class="stat-label">Vision, RAG & Embedded Dev</div>
+        </div>
+    </div>
+
+    <!-- About & Education -->
+    <section id="about" class="reveal">
+        <div class="section-header">
+            <div class="section-subtitle">// 01. Background</div>
+            <h2 class="section-title">About Me & Education</h2>
+        </div>
+        <div class="about-grid">
+            <div class="glass-panel">
+                <h3 style="margin-bottom: 14px; color: var(--accent-cyan);">Who I Am</h3>
+                <p style="color: #cbd5e1; margin-bottom: 15px;">
+                    I am a second-year Computer Science with Artificial Intelligence undergraduate based in <strong>Jaffna, Sri Lanka</strong>, studying at the <strong>National Institute of Business Management (NIBM)</strong>. I specialize in turning theoretical AI concepts into practical, working software and hardware systems.
+                </p>
+                <p style="color: #94a3b8;">
+                    Whether it's designing biometric verification pipelines with OpenCV and Retrieval-Augmented Generation (RAG), programming RFID-guided autonomous classroom robots in C++, or engineering structured Java applications, I thrive on solving real-world problems cleanly and efficiently.
+                </p>
+                <ul class="focus-list">
+                    <li>Computer Vision, Biometrics & LLM / RAG Integration</li>
+                    <li>Data Analysis & Statistical Modeling (Python, Pandas, RStudio)</li>
+                    <li>Embedded IoT Systems, Sensor Integration & Desktop Software</li>
+                </ul>
+            </div>
+
+            <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span class="edu-badge">Expected 2028 • 2nd Year (HND Level)</span>
+                    <h3 style="font-size: 1.3rem; margin-bottom: 8px;">BSc (Hons) in Computer Science with Artificial Intelligence</h3>
+                    <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px;">National Institute of Business Management (NIBM), Sri Lanka</p>
+                    <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+                        Relevant Coursework:
+                    </p>
+                    <ul class="focus-list" style="margin-top: 0;">
+                        <li>Artificial Intelligence & Machine Learning</li>
+                        <li>Data Structures & Algorithms</li>
+                        <li>Object-Oriented Programming (Java & C++)</li>
+                        <li>Database Management Systems & Web Development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- What I Build -->
+        <div class="focus-grid">
+            <div class="glass-panel focus-card">
+                <h3>🧠 AI & Computer Vision</h3>
+                <p>Developing image segmentation pipelines, biometric authentication models, and RAG-enabled conversational assistants backed by structured knowledge bases.</p>
+            </div>
+            <div class="glass-panel focus-card">
+                <h3>🤖 IoT & Smart Robotics</h3>
+                <p>Building microcontroller-driven autonomous systems combining RFID identification, ultrasonic obstacle avoidance, and cloud telemetry.</p>
+            </div>
+            <div class="glass-panel focus-card">
+                <h3>💻 Software & Data Engineering</h3>
+                <p>Architecting reliable desktop GUIs, relational/NoSQL database schemas, and interactive analytical dashboards using Python and Java.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="reveal">
+        <div class="section-header">
+            <div class="section-subtitle">// 02. Capabilities</div>
+            <h2 class="section-title">Technical Arsenal</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="glass-panel skill-box">
+                <h3>⚡ Programming Languages</h3>
+                <div class="skill-pills">
+                    <span class="pill">Python</span>
+                    <span class="pill">Java</span>
+                    <span class="pill">C++</span>
+                    <span class="pill">JavaScript</span>
+                    <span class="pill">R</span>
+                    <span class="pill">SQL</span>
+                </div>
+            </div>
+            <div class="glass-panel skill-box">
+                <h3>🧠 AI, Vision & Data</h3>
+                <div class="skill-pills">
+                    <span class="pill">NumPy</span>
+                    <span class="pill">Pandas</span>
+                    <span class="pill">OpenCV</span>
+                    <span class="pill">RAG</span>
+                    <span class="pill">LLM APIs</span>
+                    <span class="pill">Streamlit</span>
+                </div>
+            </div>
+            <div class="glass-panel skill-box">
+                <h3>🌐 Web & Databases</h3>
+                <div class="skill-pills">
+                    <span class="pill">HTML5</span>
+                    <span class="pill">CSS3</span>
+                    <span class="pill">MongoDB</span>
+                    <span class="pill">SQLite</span>
+                </div>
+            </div>
+            <div class="glass-panel skill-box">
+                <h3>🛠️ Tools & Hardware</h3>
+                <div class="skill-pills">
+                    <span class="pill">Git & GitHub</span>
+                    <span class="pill">VS Code</span>
+                    <span class="pill">JupyterLab</span>
+                    <span class="pill">RStudio</span>
+                    <span class="pill">IoT & Embedded Systems</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="reveal">
+        <div class="section-header">
+            <div class="section-subtitle">// 03. Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <!-- Interactive Filter -->
+        <div class="filter-btns">
+            <button class="filter-btn active" data-filter="all">All Projects (3)</button>
+            <button class="filter-btn" data-filter="ai">AI & Computer Vision</button>
+            <button class="filter-btn" data-filter="iot">IoT & Robotics</button>
+            <button class="filter-btn" data-filter="software">Software Dev</button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="glass-panel project-card" data-category="ai">
+                <div>
+                    <div class="project-category">AI • Biometrics • RAG</div>
+                    <h3>PalmSense — Biometric Auth & AI Palmistry</h3>
+                    <p>End-to-end Streamlit platform combining digital image processing and Retrieval-Augmented Generation (RAG) for 1:1 palmprint identity verification and AI palm reading.</p>
+                    <ul class="project-highlights">
+                        <li>Automated hand & palm-line segmentation using OpenCV</li>
+                        <li>Encrypted biometric template storage in SQLite</li>
+                        <li>Multi-language (i18n) UI & live FAR, FRR, and latency dashboard</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Streamlit</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">LLM API</span>
+                    </div>
+                    <a href="https://github.com/JeenanthR/Palmsense" target="_blank" class="repo-link">View Source on GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="glass-panel project-card" data-category="iot">
+                <div>
+                    <div class="project-category">Embedded Systems • IoT</div>
+                    <h3>Smart Classroom Attendance Robot</h3>
+                    <p>Autonomous IoT-enabled robot built in C++ to navigate classroom environments and automate real-time attendance logging.</p>
+                    <ul class="project-highlights">
+                        <li>Contactless student identification via RFID modules</li>
+                        <li>Dynamic obstacle avoidance using ultrasonic sensors</li>
+                        <li>Automated real-time synchronization of attendance logs to the cloud</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C++</span>
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">Robotics</span>
+                        <span class="tech-tag">RFID & Sensors</span>
+                    </div>
+                    <a href="https://github.com/JeenanthR/Smart-Classroom-Attendance-Robot-IoT-Based" target="_blank" class="repo-link">View Source on GitHub ↗</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="glass-panel project-card" data-category="software">
+                <div>
+                    <div class="project-category">Desktop Application • OOP</div>
+                    <h3>Hotel Room Booking System</h3>
+                    <p>Java Swing desktop application designed to replace error-prone manual hospitality reservations with an automated workflow.</p>
+                    <ul class="project-highlights">
+                        <li>Prevents double bookings with real-time room availability checks</li>
+                        <li>Automated billing calculation & customer record management</li>
+                        <li>Intuitive Java Swing GUI for customers and hotel staff</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Java Swing</span>
+                        <span class="tech-tag">GUI</span>
+                        <span class="tech-tag">OOP</span>
+                    </div>
+                    <a href="https://github.com/JeenanthR/Hotel-Room-Booking-System-Java-Project-" target="_blank" class="repo-link">View Source on GitHub ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="reveal">
+        <div class="glass-panel contact-box">
+            <div class="section-subtitle">// 04. Connect</div>
+            <h2 class="section-title" style="margin-bottom: 15px;">Let's Build Something Intelligent</h2>
+            <p style="color: var(--text-muted); max-width: 620px; margin: 0 auto;">
+                Currently based in <strong>Jaffna, Sri Lanka</strong> and seeking internship opportunities in AI/ML, Data Science, or Software Engineering. Reach out directly or download my resume below!
+            </p>
+            <div class="social-grid">
+                <a href="mailto:r.jeenanth@gmail.com" class="social-card">✉️ r.jeenanth@gmail.com</a>
+                <a href="tel:+94766503078" class="social-card">📞 +94 76 650 3078</a>
+                <button onclick="copyEmail()" class="social-card" id="copy-btn">📋 Copy Email</button>
+                <a href="https://github.com/JeenanthR" target="_blank" class="social-card">💻 GitHub</a>
+                <a href="https://www.linkedin.com/in/rameshjeenanth" target="_blank" class="social-card">🔗 LinkedIn</a>
+                <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="social-card" style="border-color: var(--accent-purple);">📄 Download CV</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Engineered by Ramesh Jeenanth • Jaffna, Sri Lanka • 2026</p>
+    </footer>
+
+    <script>
+        // 1. Typing Animation
+        const roles = [
+            "AI & Machine Learning Intern Candidate",
+            "Computer Science Undergraduate @ NIBM",
+            "Computer Vision & RAG Developer",
+            "IoT & Software Engineering Builder"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedText = document.getElementById("typed-text");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typedText.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedText.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 75;
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // 2. Project Filter Logic
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const projectCards = document.querySelectorAll(".project-card");
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const filter = btn.getAttribute("data-filter");
+
+                projectCards.forEach(card => {
+                    if (filter === "all" || card.getAttribute("data-category") === filter) {
+                        card.style.display = "flex";
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+            });
+        });
+
+        // 3. Copy Email Button
+        function copyEmail() {
+            navigator.clipboard.writeText("r.jeenanth@gmail.com");
+            const btn = document.getElementById("copy-btn");
+            btn.textContent = "✅ Email Copied!";
+            setTimeout(() => {
+                btn.textContent = "📋 Copy Email";
+            }, 2500);
+        }
+
+        // 4. Scroll Reveal
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 90) {
+                    el.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // 5. Interactive Neural Network Background
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.6;
+                this.vy = (Math.random() - 0.5) * 0.6;
+                this.size = 2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = "rgba(0, 242, 254, 0.4)";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 65; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 130) {
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${0.15 - dist / 900})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
