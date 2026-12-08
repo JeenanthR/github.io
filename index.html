@@ -3,664 +3,622 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramesh Jeenanth | AI & Computer Science Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="description" content="Ramesh Jeenanth — BSc (Hons) Computer Science with Artificial Intelligence undergraduate at NIBM, Sri Lanka. Portfolio featuring Computer Vision biometrics, RAG platforms, Serverless bots, IoT robotics, and 28 verified certifications.">
+    <meta name="keywords" content="Ramesh Jeenanth, AI Engineer, Computer Science, NIBM Sri Lanka, Computer Vision, OpenCV, RAG, InstaMediaFetch, Serverless, IoT Robotics, Portfolio">
+    <meta name="author" content="Ramesh Jeenanth">
+    <meta name="theme-color" content="#08090c">
+
+    <!-- OpenGraph / Social Link Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ramesh Jeenanth — AI & Computer Science Portfolio">
+    <meta property="og:description" content="2nd Year BSc (Hons) CS with AI Undergraduate @ NIBM. Building Computer Vision biometrics, RAG platforms, serverless Telegram bots, and autonomous IoT robotics.">
+    <meta property="og:image" content="https://jeenanthr.github.io/Profile.png">
+    <meta property="og:url" content="https://jeenanthr.github.io/">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Custom Bento Monogram Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2308090c' stroke='%236366f1' stroke-width='3'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23ffffff'>RJ</text></svg>">
+
+    <title>Ramesh Jeenanth — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
         :root {
-            --bg-dark: #060913;
-            --bg-card: rgba(15, 23, 42, 0.88);
-            --accent-cyan: #00f2fe;
-            --accent-blue: #4facfe;
-            --accent-purple: #8b5cf6;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border-glass: rgba(255, 255, 255, 0.12);
+            --bg-page: #08090c;
+            --bg-tile: #111319;
+            --bg-tile-elevated: #161922;
+            --bg-chip: #1b1f2b;
+            --border-tile: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            --accent-indigo: #6366f1;
+            --accent-sky: #38bdf8;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --radius-tile: 22px;
+            --gap-bento: 16px;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.65;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.14), transparent),
+                radial-gradient(circle at 90% 45%, rgba(56, 189, 248, 0.06), transparent 35%);
         }
 
-        /* Background Neural Network Canvas */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Ambient Glow Blobs */
-        .glow-blob {
-            position: fixed;
-            width: 480px;
-            height: 480px;
-            border-radius: 50%;
-            filter: blur(140px);
-            z-index: -2;
-            opacity: 0.28;
-        }
-        .blob-1 { top: -120px; left: -120px; background: var(--accent-purple); }
-        .blob-2 { bottom: -120px; right: -120px; background: var(--accent-cyan); }
-
-        /* Navbar */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 8%;
-            background: rgba(6, 9, 19, 0.88);
-            backdrop-filter: blur(14px);
+        /* Floating Glass Pill Navbar */
+        .dock-nav-wrap {
             position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border-glass);
-        }
-
-        .logo {
-            font-family: 'Fira Code', monospace;
-            font-size: 1.35rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 24px;
-        }
-
-        nav ul li a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.94rem;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: var(--accent-cyan);
-        }
-
-        .nav-cv-btn {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.84rem;
-            padding: 8px 16px;
-            border-radius: 6px;
-            border: 1px solid var(--accent-cyan);
-            color: var(--accent-cyan);
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .nav-cv-btn:hover {
-            background: rgba(0, 242, 254, 0.15);
-        }
-
-        /* Hero Split Section */
-        .hero {
-            min-height: 92vh;
-            max-width: 1250px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.25fr 0.85fr;
-            align-items: center;
-            gap: 50px;
-            padding: 60px 8%;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.82rem;
-            padding: 7px 16px;
-            border-radius: 50px;
-            background: rgba(0, 242, 254, 0.1);
-            border: 1px solid rgba(0, 242, 254, 0.35);
-            color: var(--accent-cyan);
-            margin-bottom: 22px;
-            letter-spacing: 0.8px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #10b981;
-        }
-
-        .hero h1 {
-            font-size: 3.6rem;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 14px;
-            letter-spacing: -1px;
-        }
-
-        .gradient-text {
-            background: linear-gradient(90deg, #00f2fe, #4facfe, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .typing-container {
-            font-family: 'Fira Code', monospace;
-            font-size: 1.2rem;
-            color: var(--accent-cyan);
-            margin-bottom: 22px;
-            min-height: 30px;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 3px;
-            background-color: var(--accent-cyan);
-            animation: blink 0.8s infinite;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 32px;
-            max-width: 600px;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 13px 26px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-            cursor: pointer;
-            border: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(90deg, #00f2fe, #4facfe);
-            color: #060913;
-            box-shadow: 0 0 22px rgba(0, 242, 254, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 32px rgba(0, 242, 254, 0.6);
-        }
-
-        .btn-cv {
-            background: linear-gradient(90deg, #8b5cf6, #6366f1);
-            color: #ffffff;
-            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-        }
-
-        .btn-cv:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
-        }
-
-        .btn-glass {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border-glass);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-glass:hover {
-            border-color: var(--accent-cyan);
-            transform: translateY(-2px);
-        }
-
-        /* Profile Image Styling */
-        .hero-image-container {
+            top: 16px;
+            z-index: 150;
             display: flex;
             justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .profile-ring {
-            position: relative;
-            width: 265px;
-            height: 265px;
-            border-radius: 50%;
-            padding: 6px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), #ec4899);
-            box-shadow: 0 0 45px rgba(0, 242, 254, 0.28);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        .profile-ring:hover {
-            transform: scale(1.04);
-            box-shadow: 0 0 60px rgba(139, 92, 246, 0.45);
-        }
-
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            object-position: center top;
-            border: 4px solid var(--bg-dark);
-            display: block;
-        }
-
-        .floating-tag {
-            position: absolute;
-            bottom: 10px;
-            right: -10px;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid var(--accent-cyan);
-            backdrop-filter: blur(10px);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: var(--text-main);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        /* Stats Strip */
-        .stats-bar {
-            max-width: 1250px;
-            margin: 0 auto 30px;
-            padding: 0 8%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .stat-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            border-radius: 14px;
-            padding: 22px;
-            text-align: center;
-            backdrop-filter: blur(12px);
-        }
-
-        .stat-number {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-label {
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            margin-top: 4px;
-        }
-
-        /* Section Styling */
-        section {
-            padding: 85px 8%;
-            max-width: 1250px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            margin-bottom: 35px;
-        }
-
-        .section-subtitle {
-            font-family: 'Fira Code', monospace;
-            color: var(--accent-cyan);
-            font-size: 0.88rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .section-title {
-            font-size: 2.3rem;
-            font-weight: 700;
-            margin-top: 6px;
-        }
-
-        .glass-panel {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            backdrop-filter: blur(14px);
-            border-radius: 16px;
-            padding: 28px;
-            transition: 0.3s;
-        }
-
-        .glass-panel:hover {
-            border-color: rgba(0, 242, 254, 0.45);
-        }
-
-        /* About & Education Grid */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 30px;
-            align-items: stretch;
-        }
-
-        .edu-badge {
-            display: inline-block;
-            background: rgba(139, 92, 246, 0.18);
-            color: #c4b5fd;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-family: 'Fira Code', monospace;
-            margin-bottom: 14px;
-        }
-
-        .focus-list {
-            list-style: none;
-            margin-top: 18px;
-            display: grid;
-            gap: 10px;
-        }
-
-        .focus-list li {
-            color: #cbd5e1;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .focus-list li::before {
-            content: '▹';
-            color: var(--accent-cyan);
-            font-weight: bold;
-        }
-
-        /* Skills Grid */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 22px;
-        }
-
-        .skill-box h3 {
-            font-size: 1.1rem;
-            margin-bottom: 16px;
-            color: var(--accent-cyan);
-        }
-
-        .skill-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 9px;
-        }
-
-        .pill {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-glass);
-            padding: 6px 13px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            color: var(--text-main);
-            transition: 0.2s;
-        }
-
-        .pill:hover {
-            background: rgba(0, 242, 254, 0.15);
-            border-color: var(--accent-cyan);
-        }
-
-        /* Filter & Search Controls */
-        .controls-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
+            padding: 0 16px;
             margin-bottom: 24px;
         }
 
-        .filter-btns {
+        .dock-nav {
             display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            color: var(--text-muted);
-            padding: 8px 18px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.88rem;
-            transition: 0.3s;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: rgba(0, 242, 254, 0.15);
-            color: var(--accent-cyan);
-            border-color: var(--accent-cyan);
-        }
-
-        .cert-search {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glass);
-            color: var(--text-main);
-            padding: 9px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            min-width: 250px;
-            outline: none;
-            transition: 0.3s;
-        }
-
-        .cert-search:focus {
-            border-color: var(--accent-cyan);
-            box-shadow: 0 0 12px rgba(0, 242, 254, 0.2);
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 26px;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            opacity: 0;
-            transition: 0.3s;
-        }
-
-        .project-card:hover::before {
-            opacity: 1;
-        }
-
-        .project-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-        }
-
-        .project-category {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.76rem;
-            color: var(--accent-purple);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .project-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 12px;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            margin-bottom: 14px;
-        }
-
-        .project-highlights {
-            list-style: none;
-            margin-bottom: 18px;
-            font-size: 0.86rem;
-            color: #cbd5e1;
-        }
-
-        .project-highlights li {
-            margin-bottom: 5px;
-            padding-left: 14px;
-            position: relative;
-        }
-
-        .project-highlights li::before {
-            content: '•';
-            color: var(--accent-cyan);
-            position: absolute;
-            left: 0;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
-
-        .tech-tag {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
-            color: var(--accent-cyan);
-            background: rgba(0, 242, 254, 0.08);
-            padding: 4px 10px;
-            border-radius: 4px;
-        }
-
-        .repo-link {
-            display: inline-flex;
             align-items: center;
             gap: 6px;
-            color: var(--text-main);
-            text-decoration: none;
+            background: rgba(17, 19, 25, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-tile);
+            padding: 6px 8px;
+            border-radius: 999px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        .dock-brand {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
             font-weight: 600;
-            font-size: 0.9rem;
-            transition: 0.2s;
+            color: var(--text-primary);
+            padding: 6px 14px;
         }
 
-        .repo-link:hover {
-            color: var(--accent-cyan);
+        .dock-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 999px;
+            transition: all 0.2s ease;
         }
 
-        /* 3D Curved Arc / Round Wheel Carousel for Certificates */
-        .wheel-stage {
+        .dock-nav a:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .dock-nav a.dock-cta {
+            background: var(--text-primary);
+            color: var(--bg-page);
+            font-weight: 600;
+        }
+
+        .dock-nav a.dock-cta:hover {
+            background: #e2e8f0;
+        }
+
+        /* Master 12-Column Bento Container */
+        .bento-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 8px 20px 64px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--gap-bento);
+        }
+
+        /* Base Bento Tile */
+        .bento-tile {
+            background: var(--bg-tile);
+            border: 1px solid var(--border-tile);
+            border-radius: var(--radius-tile);
+            padding: 28px;
             position: relative;
-            width: 100%;
-            height: 410px;
-            perspective: 1300px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-            margin: 10px 0 0;
-            user-select: none;
-            touch-action: pan-y;
+            transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
         }
 
-        .orbital-arc-glow {
+        .bento-tile:hover {
+            border-color: var(--border-hover);
+            background: var(--bg-tile-elevated);
+        }
+
+        .bento-tile::before {
+            content: '';
             position: absolute;
-            width: 780px;
-            height: 240px;
-            border-radius: 50%;
-            border: 1px dashed rgba(0, 242, 254, 0.22);
-            box-shadow: 0 0 60px rgba(0, 242, 254, 0.07);
-            transform: rotateX(68deg) translateY(80px);
+            inset: 0;
+            background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.08), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
             pointer-events: none;
         }
 
-        .wheel-track {
-            position: relative;
-            width: 320px;
-            height: 340px;
-            transform-style: preserve-3d;
+        .bento-tile:hover::before {
+            opacity: 1;
         }
 
-        .wheel-card {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 320px;
-            height: 335px;
-            background: rgba(13, 20, 38, 0.92);
-            border: 1px solid var(--border-glass);
-            backdrop-filter: blur(16px);
-            border-radius: 18px;
-            padding: 16px;
+        /* Column Span Utilities */
+        .span-12 { grid-column: span 12; }
+        .span-8  { grid-column: span 8; }
+        .span-7  { grid-column: span 7; }
+        .span-6  { grid-column: span 6; }
+        .span-5  { grid-column: span 5; }
+        .span-4  { grid-column: span 4; }
+        .span-3  { grid-column: span 3; }
+
+        .tile-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* TILE 1: HERO IDENTITY (Span 8) */
+        .hero-tile {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            cursor: pointer;
-            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                        opacity 0.55s ease,
-                        border-color 0.3s ease,
-                        box-shadow 0.4s ease;
-            will-change: transform, opacity;
+            min-height: 330px;
+            background: linear-gradient(145deg, #131620 0%, #0e1016 100%);
         }
 
-        .wheel-card.is-center {
-            border-color: var(--accent-cyan);
-            box-shadow: 0 18px 45px rgba(0, 242, 254, 0.25), 0 0 25px rgba(139, 92, 246, 0.2);
+        .availability-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.28);
+            color: #34d399;
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            margin-bottom: 20px;
         }
 
-        .cert-thumb-wrapper {
-            width: 100%;
-            height: 195px;
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .hero-tile h1 {
+            font-size: 2.85rem;
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.1;
+            margin-bottom: 14px;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(90deg, #ffffff 10%, #a5b4fc 55%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-summary {
+            color: var(--text-secondary);
+            font-size: 1.02rem;
+            max-width: 600px;
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-bento {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 20px;
             border-radius: 12px;
-            background: #080d1a;
-            border: 1px solid var(--border-glass);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .btn-bento-primary {
+            background: var(--text-primary);
+            color: var(--bg-page);
+        }
+
+        .btn-bento-primary:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .btn-bento-secondary {
+            background: var(--bg-chip);
+            color: var(--text-primary);
+            border-color: var(--border-tile);
+        }
+
+        .btn-bento-secondary:hover {
+            border-color: var(--border-hover);
+            background: #232838;
+        }
+
+        /* TILE 2: PORTRAIT & LOCATION (Span 4) */
+        .portrait-tile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(160deg, rgba(99, 102, 241, 0.12), #111319 65%);
+        }
+
+        .portrait-ring {
+            width: 152px;
+            height: 152px;
+            border-radius: 32px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-indigo), var(--accent-sky));
+            margin-bottom: 18px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .portrait-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            background: var(--bg-page);
+        }
+
+        .portrait-role {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .portrait-loc {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        /* KPI METRIC TILES (Span 3 x 4) */
+        .kpi-tile {
+            padding: 22px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .kpi-value {
+            font-size: 2.15rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin: 6px 0;
+        }
+
+        .kpi-sub {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        /* EDUCATION & BIO TILES */
+        .edu-degree {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .edu-school {
+            color: var(--accent-sky);
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 14px;
+        }
+
+        .clean-bullets {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .clean-bullets li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .clean-bullets li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-indigo);
+            flex-shrink: 0;
+        }
+
+        /* TECHNICAL STACK BENTO (Span 12) */
+        .stack-subgrid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .stack-group {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-tile);
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .stack-group-title {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: var(--accent-sky);
             margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .chip-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tech-chip {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            padding: 5px 11px;
+            border-radius: 8px;
+            background: var(--bg-chip);
+            border: 1px solid var(--border-tile);
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+
+        .tech-chip:hover {
+            border-color: var(--accent-indigo);
+            color: #a5b4fc;
+        }
+
+        /* FEATURED PROJECTS BENTO TILES */
+        .section-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 20px 28px;
+        }
+
+        .section-banner h2 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .segmented-control {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            background: var(--bg-page);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border-tile);
+        }
+
+        .seg-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .seg-btn.active, .seg-btn:hover {
+            background: var(--bg-chip);
+            color: var(--text-primary);
+        }
+
+        .project-bento {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .proj-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+
+        .proj-logo-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 1px solid var(--border-hover);
+            background: var(--bg-page);
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .proj-badge {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--accent-sky);
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            padding: 4px 10px;
+            border-radius: 7px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        .proj-tagline {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #c7d2fe;
+            margin-bottom: 8px;
+        }
+
+        .project-bento h3 {
+            font-size: 1.32rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .project-bento p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .flow-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-tile);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #a5b4fc;
+            margin-bottom: 14px;
+        }
+
+        .proj-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-tile);
+        }
+
+        .github-pill {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: none;
+            background: var(--bg-chip);
+            border: 1px solid var(--border-tile);
+            padding: 7px 14px;
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .github-pill:hover {
+            border-color: var(--accent-sky);
+            color: var(--accent-sky);
+        }
+
+        /* CERTIFICATES BENTO VAULT (Span 12) */
+        .vault-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 18px 0 22px;
+        }
+
+        .bento-search {
+            background: var(--bg-page);
+            border: 1px solid var(--border-tile);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            padding: 9px 15px;
+            border-radius: 11px;
+            min-width: 240px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .bento-search:focus {
+            border-color: var(--accent-indigo);
+        }
+
+        .certs-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 14px;
+        }
+
+        .cert-item-tile {
+            background: var(--bg-page);
+            border: 1px solid var(--border-tile);
+            border-radius: 14px;
+            padding: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.22s ease;
+        }
+
+        .cert-item-tile:hover {
+            border-color: var(--accent-indigo);
+            transform: translateY(-3px);
+        }
+
+        .cert-preview-box {
+            width: 100%;
+            height: 142px;
+            border-radius: 9px;
+            background: var(--bg-tile);
+            border: 1px solid var(--border-tile);
+            margin-bottom: 10px;
             overflow: hidden;
             position: relative;
             display: flex;
@@ -668,8 +626,7 @@
             justify-content: center;
         }
 
-        .cert-thumb-wrapper img,
-        .cert-thumb-wrapper canvas {
+        .cert-preview-box img, .cert-preview-box canvas {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -677,79 +634,80 @@
             display: block;
         }
 
-        .cert-hover-overlay {
+        .pdf-wait {
             position: absolute;
-            inset: 0;
-            background: rgba(6, 9, 19, 0.65);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .wheel-card.is-center:hover .cert-hover-overlay {
-            opacity: 1;
-        }
-
-        .cert-hover-pill {
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
-            color: #060913;
-            font-weight: 700;
-            font-size: 0.82rem;
-            padding: 8px 18px;
-            border-radius: 20px;
-            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.45);
-        }
-
-        .thumb-loader {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
             color: var(--text-muted);
-            position: absolute;
         }
 
-        .cert-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 5px;
-        }
-
-        .cert-issuer {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.74rem;
-            color: var(--accent-purple);
+        .cert-issuer-lbl {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--accent-sky);
             text-transform: uppercase;
-            font-weight: 600;
+            margin-bottom: 4px;
         }
 
-        .cert-type-tag {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.68rem;
-            color: var(--accent-cyan);
-            background: rgba(0, 242, 254, 0.1);
-            padding: 2px 7px;
-            border-radius: 4px;
-        }
-
-        .cert-title {
-            font-size: 0.96rem;
+        .cert-name-lbl {
+            font-size: 0.87rem;
             font-weight: 600;
-            color: var(--text-main);
             line-height: 1.35;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            color: var(--text-primary);
         }
 
-        /* Lightbox Modal for Certificates */
+        /* CONTACT BENTO ROW */
+        .contact-cta-tile {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), #111319 70%);
+        }
+
+        .contact-links-tile {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .quick-link-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border-tile);
+            border-radius: 13px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .quick-link-box:hover {
+            border-color: var(--accent-sky);
+            background: #131722;
+        }
+
+        .ql-label {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .ql-val {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* Lightbox Modal */
         .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(3, 6, 14, 0.92);
+            background: rgba(8, 9, 12, 0.92);
             backdrop-filter: blur(12px);
             z-index: 999;
             justify-content: center;
@@ -761,506 +719,493 @@
             display: flex;
         }
 
-        .modal-content {
-            background: #0f172a;
-            border: 1px solid var(--accent-cyan);
-            border-radius: 14px;
+        .modal-card {
+            background: var(--bg-tile);
+            border: 1px solid var(--border-hover);
+            border-radius: 18px;
             width: 100%;
             max-width: 960px;
             max-height: 92vh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
         }
 
-        .modal-header {
+        .modal-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 14px 20px;
-            border-bottom: 1px solid var(--border-glass);
-            background: #060913;
+            background: var(--bg-page);
+            border-bottom: 1px solid var(--border-tile);
         }
 
-        .modal-title {
+        .modal-heading {
+            font-size: 0.95rem;
             font-weight: 600;
-            font-size: 1rem;
-            color: var(--text-main);
         }
 
         .modal-actions {
             display: flex;
-            align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .modal-open-tab {
-            font-family: 'Fira Code', monospace;
-            font-size: 0.8rem;
-            color: var(--accent-cyan);
-            text-decoration: none;
-            border: 1px solid var(--accent-cyan);
+        .modal-ext {
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--accent-sky);
+            border: 1px solid var(--accent-sky);
             padding: 5px 12px;
-            border-radius: 6px;
+            border-radius: 8px;
+            text-decoration: none;
         }
 
         .modal-close {
-            background: rgba(255, 255, 255, 0.1);
+            background: var(--bg-chip);
             border: none;
-            color: #fff;
-            font-size: 1.1rem;
+            color: var(--text-primary);
             width: 32px;
             height: 32px;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
         }
 
         .modal-close:hover {
             background: #ef4444;
+            color: #fff;
         }
 
-        .modal-body {
-            flex: 1;
+        .modal-stage {
+            min-height: 70vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #070b14;
+            background: #06070a;
             overflow: auto;
-            min-height: 70vh;
         }
 
-        .modal-body img {
+        .modal-stage img {
             max-width: 100%;
             max-height: 80vh;
             object-fit: contain;
         }
 
-        .modal-body iframe {
+        .modal-stage iframe {
             width: 100%;
             height: 80vh;
             border: none;
         }
 
-        /* Contact Section */
-        .contact-box {
+        .bento-footer {
             text-align: center;
-            max-width: 850px;
-            margin: 0 auto;
-        }
-
-        .social-grid {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        .social-card {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 13px 22px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-glass);
-            border-radius: 10px;
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-            cursor: pointer;
-            font-size: 0.94rem;
-        }
-
-        .social-card:hover {
-            border-color: var(--accent-cyan);
-            background: rgba(0, 242, 254, 0.1);
-            transform: translateY(-3px);
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid var(--border-glass);
+            font-size: 0.82rem;
             color: var(--text-muted);
-            font-size: 0.9rem;
+            padding: 12px 0;
         }
 
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.7s ease;
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .span-8, .span-7, .span-6, .span-5, .span-4 {
+                grid-column: span 12;
+            }
+            .span-3 {
+                grid-column: span 6;
+            }
+            .stack-subgrid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        @media (max-width: 900px) {
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding-top: 40px;
-            }
-            .hero-image-container {
-                order: -1;
-            }
-            .hero-desc {
-                margin: 0 auto 30px;
-            }
-            .hero-btns {
-                justify-content: center;
-            }
-            .profile-ring {
-                width: 210px;
-                height: 210px;
-            }
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero h1 {
-                font-size: 2.7rem;
-            }
-            nav ul {
+        @media (max-width: 640px) {
+            .dock-nav a:not(.dock-cta) {
                 display: none;
             }
-            .wheel-track, .wheel-card {
-                width: 275px;
-                height: 315px;
+            .hero-tile h1 {
+                font-size: 2.15rem;
+            }
+            .span-3 {
+                grid-column: span 12;
+            }
+            .stack-subgrid, .contact-links-tile {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
 
-    <canvas id="bg-canvas"></canvas>
-    <div class="glow-blob blob-1"></div>
-    <div class="glow-blob blob-2"></div>
-
-    <!-- Navigation -->
-    <nav>
-        <div class="logo">&lt;Ramesh Jeenanth&gt;</div>
-        <div class="nav-right">
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#certificates">Certificates (28)</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="nav-cv-btn">Resume ↓</a>
-        </div>
-    </nav>
-
-    <!-- Hero Split Section -->
-    <header class="hero">
-        <div class="hero-content">
-            <div class="badge">
-                <span class="status-dot"></span> OPEN TO AI & SOFTWARE INTERNSHIPS • JAFFNA, SL
-            </div>
-            <h1>Hi, I'm <span class="gradient-text">Ramesh Jeenanth</span></h1>
-            <div class="typing-container">
-                <span id="typed-text"></span><span class="cursor">&nbsp;</span>
-            </div>
-            <p class="hero-desc">
-                2nd Year Undergraduate pursuing <strong>BSc (Hons) in Computer Science with Artificial Intelligence</strong> at NIBM, Sri Lanka. Specialized in building computer vision biometrics, RAG-powered AI platforms, and autonomous IoT robotics.
-            </p>
-            <div class="hero-btns">
-                <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="btn btn-cv">Download CV (PDF)</a>
-                <a href="#projects" class="btn btn-primary">Explore Projects</a>
-                <a href="#certificates" class="btn btn-glass">View Certificates</a>
-            </div>
-        </div>
-
-        <!-- Profile Picture -->
-        <div class="hero-image-container">
-            <div class="profile-ring">
-                <img src="Profile.png" alt="Ramesh Jeenanth" class="profile-img" onerror="this.src='https://via.placeholder.com/265?text=Ramesh+Jeenanth'">
-                <div class="floating-tag">CS + AI @ NIBM</div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Quick Highlights Bar -->
-    <div class="stats-bar reveal">
-        <div class="stat-item">
-            <div class="stat-number">2nd Year</div>
-            <div class="stat-label">BSc (Hons) CS with AI (Expected 2028)</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">3+ Systems</div>
-            <div class="stat-label">AI, IoT Robotics & Java Apps</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">28 Certs</div>
-            <div class="stat-label">Oracle, SLIIT, NIBM, UoM & HackerRank</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">7 Languages</div>
-            <div class="stat-label">Python, Java, C++, C#, JS, R & SQL</div>
-        </div>
+    <!-- Floating Glass Dock Navbar -->
+    <div class="dock-nav-wrap">
+        <nav class="dock-nav">
+            <span class="dock-brand">&lt;Ramesh.AI /&gt;</span>
+            <a href="#overview">Overview</a>
+            <a href="#stack">Stack</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificates">Credentials (28)</a>
+            <a href="#contact">Contact</a>
+            <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="dock-cta">Resume ↓</a>
+        </nav>
     </div>
 
-    <!-- About & Education -->
-    <section id="about" class="reveal">
-        <div class="section-header">
-            <div class="section-subtitle">// 01. Background</div>
-            <h2 class="section-title">About Me & Education</h2>
+    <!-- Master Bento Grid Dashboard -->
+    <main class="bento-container" id="overview">
+
+        <!-- TILE 1: Hero Identity (Span 8) -->
+        <section class="bento-tile hero-tile span-8">
+            <div>
+                <div class="availability-pill">
+                    <span class="live-dot"></span> OPEN TO AI &amp; SOFTWARE INTERNSHIPS
+                </div>
+                <h1>Hi, I'm <span class="hero-gradient">Ramesh Jeenanth.</span></h1>
+                <p class="hero-summary">
+                    2nd Year <strong>BSc (Hons) Computer Science with Artificial Intelligence</strong> undergraduate at NIBM, Sri Lanka. Building computer vision biometrics, RAG-powered AI platforms, serverless cloud bots, and autonomous IoT robotics.
+                </p>
+            </div>
+            <div class="hero-actions">
+                <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="btn-bento btn-bento-primary">Download CV (PDF) ↓</a>
+                <a href="#projects" class="btn-bento btn-bento-secondary">Explore Systems</a>
+                <a href="https://github.com/JeenanthR" target="_blank" class="btn-bento btn-bento-secondary">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/rameshjeenanth" target="_blank" class="btn-bento btn-bento-secondary">LinkedIn ↗</a>
+            </div>
+        </section>
+
+        <!-- TILE 2: Portrait & Location Card (Span 4) -->
+        <aside class="bento-tile portrait-tile span-4">
+            <div class="portrait-ring">
+                <img src="Profile.png" alt="Ramesh Jeenanth" onerror="this.src='https://via.placeholder.com/160?text=RJ'">
+            </div>
+            <div class="portrait-role">CS + AI Undergraduate</div>
+            <div class="portrait-loc">NIBM • Jaffna, Sri Lanka</div>
+        </aside>
+
+        <!-- TILE 3-6: 4 KPI Bento Metric Tiles (Span 3 each) -->
+        <div class="bento-tile kpi-tile span-3">
+            <div class="tile-kicker"><span>ACADEMIC COHORT</span><span>01</span></div>
+            <div class="kpi-value" style="color: var(--accent-sky);">2nd Year</div>
+            <div class="kpi-sub">BSc (Hons) CS with AI • Expected 2028</div>
         </div>
-        <div class="about-grid">
-            <div class="glass-panel">
-                <h3 style="margin-bottom: 14px; color: var(--accent-cyan);">Who I Am</h3>
-                <p style="color: #cbd5e1; margin-bottom: 15px;">
-                    I am a second-year Computer Science with Artificial Intelligence undergraduate based in <strong>Jaffna, Sri Lanka</strong>, studying at the <strong>National Institute of Business Management (NIBM)</strong>. I specialize in turning theoretical AI concepts into practical, working software and hardware systems.
+
+        <div class="bento-tile kpi-tile span-3">
+            <div class="tile-kicker"><span>DEPLOYED SYSTEMS</span><span>02</span></div>
+            <div class="kpi-value" style="color: var(--accent-emerald);">4+ Builds</div>
+            <div class="kpi-sub">AI Vision, Serverless Bots, IoT &amp; Java</div>
+        </div>
+
+        <div class="bento-tile kpi-tile span-3">
+            <div class="tile-kicker"><span>VERIFIED CREDENTIALS</span><span>03</span></div>
+            <div class="kpi-value" style="color: #a5b4fc;">28 Certs</div>
+            <div class="kpi-sub">Oracle, SLIIT, NIBM, UoM &amp; HackerRank</div>
+        </div>
+
+        <div class="bento-tile kpi-tile span-3">
+            <div class="tile-kicker"><span>CODE POLYGLOT</span><span>04</span></div>
+            <div class="kpi-value" style="color: var(--accent-amber);">7 Langs</div>
+            <div class="kpi-sub">Python, Java, C++, C#, JS, R &amp; SQL</div>
+        </div>
+
+        <!-- TILE 7: About & Engineering Focus (Span 6) -->
+        <section class="bento-tile span-6">
+            <div class="tile-kicker"><span>ABOUT &amp; ENGINEERING FOCUS</span><span>// PROFILE</span></div>
+            <h2 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 12px;">Turning AI theory into practical systems.</h2>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
+                Based in <strong>Jaffna, Sri Lanka</strong>, I specialize in bridging machine learning models with real-world cloud software and embedded hardware—from biometric authentication pipelines and serverless Telegram bots to RFID-guided autonomous classroom robots.
+            </p>
+            <ul class="clean-bullets">
+                <li>Computer Vision, Biometrics &amp; LLM / RAG Integration</li>
+                <li>Serverless Cloud Webhooks &amp; Automated Media Pipelines</li>
+                <li>Embedded IoT Systems, Sensor Integration &amp; Desktop Software</li>
+            </ul>
+        </section>
+
+        <!-- TILE 8: Education & Coursework (Span 6) -->
+        <section class="bento-tile span-6">
+            <div class="tile-kicker"><span>EDUCATION</span><span>2024 — 2028</span></div>
+            <div class="edu-degree">BSc (Hons) in Computer Science with Artificial Intelligence</div>
+            <div class="edu-school">National Institute of Business Management (NIBM), Sri Lanka</div>
+            <ul class="clean-bullets">
+                <li>Artificial Intelligence &amp; Machine Learning</li>
+                <li>Data Structures &amp; Algorithms</li>
+                <li>Object-Oriented Programming (Java &amp; C++)</li>
+                <li>Database Management Systems &amp; Web Development</li>
+            </ul>
+        </section>
+
+        <!-- TILE 9: Technical Arsenal Bento (Span 12) -->
+        <section class="bento-tile span-12" id="stack">
+            <div class="tile-kicker"><span>TECHNICAL ARSENAL</span><span>// CORE STACK</span></div>
+            <div class="stack-subgrid">
+                <div class="stack-group">
+                    <div class="stack-group-title">Languages</div>
+                    <div class="chip-cloud">
+                        <span class="tech-chip">Python</span>
+                        <span class="tech-chip">Java</span>
+                        <span class="tech-chip">C++</span>
+                        <span class="tech-chip">C#</span>
+                        <span class="tech-chip">JavaScript</span>
+                        <span class="tech-chip">R</span>
+                        <span class="tech-chip">SQL</span>
+                    </div>
+                </div>
+                <div class="stack-group">
+                    <div class="stack-group-title">AI, Vision &amp; Data</div>
+                    <div class="chip-cloud">
+                        <span class="tech-chip">OpenCV</span>
+                        <span class="tech-chip">RAG</span>
+                        <span class="tech-chip">LLM APIs</span>
+                        <span class="tech-chip">NumPy</span>
+                        <span class="tech-chip">Pandas</span>
+                        <span class="tech-chip">Streamlit</span>
+                    </div>
+                </div>
+                <div class="stack-group">
+                    <div class="stack-group-title">Cloud, Web &amp; APIs</div>
+                    <div class="chip-cloud">
+                        <span class="tech-chip">Node.js</span>
+                        <span class="tech-chip">Vercel Serverless</span>
+                        <span class="tech-chip">REST Webhooks</span>
+                        <span class="tech-chip">Telegram Bot API</span>
+                        <span class="tech-chip">HTML5 / CSS3</span>
+                        <span class="tech-chip">SQLite / MongoDB</span>
+                    </div>
+                </div>
+                <div class="stack-group">
+                    <div class="stack-group-title">Tools &amp; Hardware</div>
+                    <div class="chip-cloud">
+                        <span class="tech-chip">Git &amp; GitHub</span>
+                        <span class="tech-chip">JupyterLab</span>
+                        <span class="tech-chip">RStudio</span>
+                        <span class="tech-chip">VS Code</span>
+                        <span class="tech-chip">IoT &amp; Embedded</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TILE 10: Featured Projects Header Banner (Span 12) -->
+        <div class="bento-tile section-banner span-12" id="projects">
+            <div>
+                <div class="tile-kicker" style="margin-bottom: 4px;"><span>SELECTED ENGINEERING WORK</span></div>
+                <h2>Featured Projects</h2>
+            </div>
+            <div class="segmented-control">
+                <button class="seg-btn active" onclick="filterBentoProjects('all', this)">All (4)</button>
+                <button class="seg-btn" onclick="filterBentoProjects('ai', this)">AI &amp; Vision</button>
+                <button class="seg-btn" onclick="filterBentoProjects('software', this)">Cloud &amp; Software</button>
+                <button class="seg-btn" onclick="filterBentoProjects('iot', this)">IoT &amp; Robotics</button>
+            </div>
+        </div>
+
+        <!-- TILE 11: Project 1 — PalmSense (Span 6) -->
+        <article class="bento-tile project-bento span-6" data-category="ai">
+            <div>
+                <div class="proj-badge">AI • BIOMETRICS • RAG</div>
+                <h3>PalmSense — Biometric Auth &amp; AI Palmistry</h3>
+                <p>
+                    End-to-end Streamlit platform combining digital image processing and Retrieval-Augmented Generation (RAG) for 1:1 palmprint identity verification and multilingual AI palm analysis.
                 </p>
-                <p style="color: #94a3b8;">
-                    Whether it's designing biometric verification pipelines with OpenCV and Retrieval-Augmented Generation (RAG), programming RFID-guided autonomous classroom robots in C++, or engineering structured Java applications, I thrive on solving real-world problems cleanly and efficiently.
-                </p>
-                <ul class="focus-list">
-                    <li>Computer Vision, Biometrics & LLM / RAG Integration</li>
-                    <li>Data Analysis & Statistical Modeling (Python, Pandas, RStudio)</li>
-                    <li>Embedded IoT Systems, Sensor Integration & Desktop Software</li>
+                <div class="flow-strip">
+                    <span>Camera</span><span>→</span><span>OpenCV Segmentation</span><span>→</span><span>Encrypted SQLite</span><span>→</span><span>RAG + LLM</span>
+                </div>
+                <ul class="clean-bullets">
+                    <li>Automated hand &amp; palm-line segmentation using OpenCV and NumPy</li>
+                    <li>Encrypted biometric template storage with live FAR, FRR, and latency dashboard</li>
+                    <li>Multi-language (i18n) UI built for accessible user onboarding</li>
                 </ul>
             </div>
+            <div class="proj-footer">
+                <div class="chip-cloud">
+                    <span class="tech-chip">Python</span>
+                    <span class="tech-chip">OpenCV</span>
+                    <span class="tech-chip">Streamlit</span>
+                    <span class="tech-chip">NumPy</span>
+                    <span class="tech-chip">SQLite</span>
+                    <span class="tech-chip">LLM API</span>
+                </div>
+                <a href="https://github.com/JeenanthR/Palmsense" target="_blank" class="github-pill">GitHub ↗</a>
+            </div>
+        </article>
 
-            <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                    <span class="edu-badge">Expected 2028 • 2nd Year (HND Level)</span>
-                    <h3 style="font-size: 1.3rem; margin-bottom: 8px;">BSc (Hons) in Computer Science with Artificial Intelligence</h3>
-                    <p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: 12px;">National Institute of Business Management (NIBM), Sri Lanka</p>
-                    <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
-                        Relevant Coursework:
-                    </p>
-                    <ul class="focus-list" style="margin-top: 0;">
-                        <li>Artificial Intelligence & Machine Learning</li>
-                        <li>Data Structures & Algorithms</li>
-                        <li>Object-Oriented Programming (Java & C++)</li>
-                        <li>Database Management Systems & Web Development</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="reveal">
-        <div class="section-header">
-            <div class="section-subtitle">// 02. Capabilities</div>
-            <h2 class="section-title">Technical Arsenal</h2>
-        </div>
-        <div class="skills-grid">
-            <div class="glass-panel skill-box">
-                <h3>Programming Languages</h3>
-                <div class="skill-pills">
-                    <span class="pill">Python</span>
-                    <span class="pill">Java</span>
-                    <span class="pill">C++</span>
-                    <span class="pill">C#</span>
-                    <span class="pill">JavaScript</span>
-                    <span class="pill">R</span>
-                    <span class="pill">SQL</span>
-                </div>
-            </div>
-            <div class="glass-panel skill-box">
-                <h3>AI, Vision & Data</h3>
-                <div class="skill-pills">
-                    <span class="pill">NumPy</span>
-                    <span class="pill">Pandas</span>
-                    <span class="pill">OpenCV</span>
-                    <span class="pill">RAG</span>
-                    <span class="pill">LLM APIs</span>
-                    <span class="pill">Streamlit</span>
-                </div>
-            </div>
-            <div class="glass-panel skill-box">
-                <h3>Web & Databases</h3>
-                <div class="skill-pills">
-                    <span class="pill">HTML5</span>
-                    <span class="pill">CSS3</span>
-                    <span class="pill">MongoDB</span>
-                    <span class="pill">SQLite</span>
-                </div>
-            </div>
-            <div class="glass-panel skill-box">
-                <h3>Tools & Hardware</h3>
-                <div class="skill-pills">
-                    <span class="pill">Git & GitHub</span>
-                    <span class="pill">VS Code</span>
-                    <span class="pill">JupyterLab</span>
-                    <span class="pill">RStudio</span>
-                    <span class="pill">IoT & Embedded Systems</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="reveal">
-        <div class="section-header">
-            <div class="section-subtitle">// 03. Portfolio</div>
-            <h2 class="section-title">Featured Projects</h2>
-        </div>
-
-        <div class="controls-bar">
-            <div class="filter-btns">
-                <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects (3)</button>
-                <button class="filter-btn" onclick="filterProjects('ai', this)">AI & Computer Vision</button>
-                <button class="filter-btn" onclick="filterProjects('iot', this)">IoT & Robotics</button>
-                <button class="filter-btn" onclick="filterProjects('software', this)">Software Dev</button>
-            </div>
-        </div>
-
-        <div class="projects-grid">
-            <!-- Project 1 -->
-            <div class="glass-panel project-card" data-category="ai">
-                <div>
-                    <div class="project-category">AI • Biometrics • RAG</div>
-                    <h3>PalmSense — Biometric Auth & AI Palmistry</h3>
-                    <p>End-to-end Streamlit platform combining digital image processing and Retrieval-Augmented Generation (RAG) for 1:1 palmprint identity verification and AI palm reading.</p>
-                    <ul class="project-highlights">
-                        <li>Automated hand & palm-line segmentation using OpenCV</li>
-                        <li>Encrypted biometric template storage in SQLite</li>
-                        <li>Multi-language (i18n) UI & live FAR, FRR, and latency dashboard</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Streamlit</span>
-                        <span class="tech-tag">OpenCV</span>
-                        <span class="tech-tag">NumPy</span>
-                        <span class="tech-tag">SQLite</span>
-                        <span class="tech-tag">LLM API</span>
+        <!-- TILE 12: Project 2 — InstaMediaFetch (Span 6) -->
+        <article class="bento-tile project-bento span-6" data-category="software">
+            <div>
+                <div class="proj-header-row">
+                    <div>
+                        <div class="proj-badge">SERVERLESS • CLOUD WEBHOOKS • BOT API</div>
+                        <h3>InstaMediaFetch — Serverless Instagram Media Downloader Bot</h3>
                     </div>
-                    <a href="https://github.com/JeenanthR/Palmsense" target="_blank" class="repo-link">View Source on GitHub ↗</a>
+                    <img src="Insta.jpeg" alt="InstaMediaFetch Logo" class="proj-logo-thumb" onerror="this.style.display='none'">
+                </div>
+                <div class="proj-tagline">
+                    Instant public Instagram photo, reel, and carousel downloader built on a 100% serverless webhook architecture.
+                </div>
+                <p>
+                    Developed a zero-downtime Telegram bot using Node.js and Vercel Serverless Functions to fetch and deliver public Instagram photos, reels, and multi-item carousels directly in chat. Implemented automatic URL sanitization and an array-buffer streaming fallback mechanism to bypass CDN restrictions and ensure reliable media delivery.
+                </p>
+                <div class="flow-strip">
+                    <span>Telegram Webhook</span><span>→</span><span>URL Sanitizer</span><span>→</span><span>Vercel Serverless</span><span>→</span><span>ArrayBuffer CDN Fallback</span>
                 </div>
             </div>
+            <div class="proj-footer">
+                <div class="chip-cloud">
+                    <span class="tech-chip">Node.js</span>
+                    <span class="tech-chip">Telegram Bot API</span>
+                    <span class="tech-chip">Vercel Serverless Functions</span>
+                    <span class="tech-chip">Axios</span>
+                    <span class="tech-chip">REST Webhooks</span>
+                </div>
+                <a href="https://github.com/JeenanthR/InstaMediaFetch" target="_blank" class="github-pill">GitHub ↗</a>
+            </div>
+        </article>
 
-            <!-- Project 2 -->
-            <div class="glass-panel project-card" data-category="iot">
-                <div>
-                    <div class="project-category">Embedded Systems • IoT</div>
-                    <h3>Smart Classroom Attendance Robot</h3>
-                    <p>Autonomous IoT-enabled robot built in C++ to navigate classroom environments and automate real-time attendance logging.</p>
-                    <ul class="project-highlights">
-                        <li>Contactless student identification via RFID modules</li>
-                        <li>Dynamic obstacle avoidance using ultrasonic sensors</li>
-                        <li>Automated real-time synchronization of attendance logs to the cloud</li>
-                    </ul>
+        <!-- TILE 13: Project 3 — IoT Robot (Span 6) -->
+        <article class="bento-tile project-bento span-6" data-category="iot">
+            <div>
+                <div class="proj-badge">EMBEDDED SYSTEMS • IOT</div>
+                <h3>Smart Classroom Attendance Robot</h3>
+                <p>
+                    Autonomous IoT-enabled robot built in C++ to navigate classroom environments and automate real-time attendance logging.
+                </p>
+                <ul class="clean-bullets">
+                    <li>Contactless student identification via RFID modules</li>
+                    <li>Dynamic obstacle avoidance using ultrasonic sensors</li>
+                    <li>Real-time cloud synchronization of attendance logs</li>
+                </ul>
+            </div>
+            <div class="proj-footer">
+                <div class="chip-cloud">
+                    <span class="tech-chip">C++</span>
+                    <span class="tech-chip">IoT</span>
+                    <span class="tech-chip">Robotics</span>
+                    <span class="tech-chip">RFID</span>
                 </div>
-                <div>
-                    <div class="tech-stack">
-                        <span class="tech-tag">C++</span>
-                        <span class="tech-tag">IoT</span>
-                        <span class="tech-tag">Robotics</span>
-                        <span class="tech-tag">RFID & Sensors</span>
-                    </div>
-                    <a href="https://github.com/JeenanthR/Smart-Classroom-Attendance-Robot-IoT-Based" target="_blank" class="repo-link">View Source on GitHub ↗</a>
+                <a href="https://github.com/JeenanthR/Smart-Classroom-Attendance-Robot-IoT-Based" target="_blank" class="github-pill">GitHub ↗</a>
+            </div>
+        </article>
+
+        <!-- TILE 14: Project 4 — Java Hotel Project (Span 6) -->
+        <article class="bento-tile project-bento span-6" data-category="software">
+            <div>
+                <div class="proj-badge">DESKTOP APPLICATION • OOP</div>
+                <h3>Hotel Room Booking System</h3>
+                <p>
+                    Java Swing desktop application designed to replace manual hospitality reservations with an automated, conflict-free workflow.
+                </p>
+                <ul class="clean-bullets">
+                    <li>Prevents double bookings with real-time room availability checks</li>
+                    <li>Automated billing calculation &amp; customer record management</li>
+                    <li>Intuitive Java Swing GUI for customers and hotel staff</li>
+                </ul>
+            </div>
+            <div class="proj-footer">
+                <div class="chip-cloud">
+                    <span class="tech-chip">Java</span>
+                    <span class="tech-chip">Java Swing</span>
+                    <span class="tech-chip">GUI</span>
+                    <span class="tech-chip">OOP</span>
                 </div>
+                <a href="https://github.com/JeenanthR/Hotel-Room-Booking-System-Java-Project-" target="_blank" class="github-pill">GitHub ↗</a>
+            </div>
+        </article>
+
+        <!-- TILE 15: Verified Credentials Bento Vault (Span 12) -->
+        <section class="bento-tile span-12" id="certificates">
+            <div class="tile-kicker"><span>VERIFIED CREDENTIALS</span><span>28 CERTIFICATES &amp; DIPLOMAS</span></div>
+            <h2 style="font-size: 1.45rem; font-weight: 700;">Certifications &amp; Diplomas</h2>
+
+            <div class="vault-controls">
+                <div class="segmented-control">
+                    <button class="seg-btn active" onclick="setCertTab('all', this)">All (28)</button>
+                    <button class="seg-btn" onclick="setCertTab('ai', this)">AI &amp; Security (5)</button>
+                    <button class="seg-btn" onclick="setCertTab('python', this)">Python (6)</button>
+                    <button class="seg-btn" onclick="setCertTab('lang', this)">Java / C++ / C# (7)</button>
+                    <button class="seg-btn" onclick="setCertTab('web', this)">Web (5)</button>
+                    <button class="seg-btn" onclick="setCertTab('academic', this)">Academic (5)</button>
+                </div>
+                <input type="text" id="cert-search-box" class="bento-search" placeholder="Search certificates..." oninput="renderCertVault()">
             </div>
 
-            <!-- Project 3 -->
-            <div class="glass-panel project-card" data-category="software">
-                <div>
-                    <div class="project-category">Desktop Application • OOP</div>
-                    <h3>Hotel Room Booking System</h3>
-                    <p>Java Swing desktop application designed to replace error-prone manual hospitality reservations with an automated workflow.</p>
-                    <ul class="project-highlights">
-                        <li>Prevents double bookings with real-time room availability checks</li>
-                        <li>Automated billing calculation & customer record management</li>
-                        <li>Intuitive Java Swing GUI for customers and hotel staff</li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="tech-stack">
-                        <span class="tech-tag">Java</span>
-                        <span class="tech-tag">Java Swing</span>
-                        <span class="tech-tag">GUI</span>
-                        <span class="tech-tag">OOP</span>
-                    </div>
-                    <a href="https://github.com/JeenanthR/Hotel-Room-Booking-System-Java-Project-" target="_blank" class="repo-link">View Source on GitHub ↗</a>
-                </div>
+            <div class="certs-bento-grid" id="certs-bento-grid"></div>
+        </section>
+
+        <!-- TILE 16: Contact CTA Tile (Span 5) -->
+        <section class="bento-tile contact-cta-tile span-5" id="contact">
+            <div>
+                <div class="tile-kicker"><span>CONNECT</span><span>JAFFNA, SL</span></div>
+                <h2 style="font-size: 1.55rem; font-weight: 700; line-height: 1.25; margin-bottom: 10px;">Let's build something intelligent together.</h2>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px;">
+                    Seeking internship opportunities in AI/ML, Data Science, or Software Engineering.
+                </p>
             </div>
-        </div>
-    </section>
+            <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="btn-bento btn-bento-primary" style="width: fit-content;">Download Full Resume ↓</a>
+        </section>
 
-    <!-- Certificates Section (3D Curved Round Wheel Carousel — Clean Minimalist) -->
-    <section id="certificates" class="reveal">
-        <div class="section-header">
-            <div class="section-subtitle">// 04. Verified Credentials</div>
-            <h2 class="section-title">Certifications & Diplomas (28)</h2>
-        </div>
-
-        <div class="controls-bar">
-            <div class="filter-btns">
-                <button class="filter-btn active" onclick="setCertCategory('all', this)">All (28)</button>
-                <button class="filter-btn" onclick="setCertCategory('ai', this)">AI & Cybersecurity (5)</button>
-                <button class="filter-btn" onclick="setCertCategory('python', this)">Python & Basics (6)</button>
-                <button class="filter-btn" onclick="setCertCategory('lang', this)">Java, C++ & C# (7)</button>
-                <button class="filter-btn" onclick="setCertCategory('web', this)">Web Dev (5)</button>
-                <button class="filter-btn" onclick="setCertCategory('academic', this)">Academic & Office (5)</button>
+        <!-- TILE 17: Direct Contact Matrix Tile (Span 7) -->
+        <section class="bento-tile span-7">
+            <div class="tile-kicker"><span>DIRECT CHANNELS</span><span>QUICK ACCESS</span></div>
+            <div class="contact-links-tile">
+                <a href="mailto:r.jeenanth@gmail.com" class="quick-link-box">
+                    <span class="ql-label">Email</span>
+                    <span class="ql-val">r.jeenanth@gmail.com ↗</span>
+                </a>
+                <a href="tel:+94766503078" class="quick-link-box">
+                    <span class="ql-label">Phone</span>
+                    <span class="ql-val">+94 76 650 3078 ↗</span>
+                </a>
+                <a href="https://github.com/JeenanthR" target="_blank" class="quick-link-box">
+                    <span class="ql-label">GitHub</span>
+                    <span class="ql-val">github.com/JeenanthR ↗</span>
+                </a>
+                <a href="https://www.linkedin.com/in/rameshjeenanth" target="_blank" class="quick-link-box">
+                    <span class="ql-label">LinkedIn</span>
+                    <span class="ql-val">in/rameshjeenanth ↗</span>
+                </a>
+                <button type="button" onclick="copyEmailBento()" class="quick-link-box" style="grid-column: 1 / -1;">
+                    <span class="ql-label">Clipboard</span>
+                    <span class="ql-val" id="bento-copy-label">Click to Copy Email Address</span>
+                </button>
             </div>
-            <input type="text" id="cert-search-input" class="cert-search" placeholder="Search certificates..." oninput="rebuildWheel()">
-        </div>
+        </section>
 
-        <!-- 3D Curved Wheel Stage -->
-        <div class="wheel-stage" id="wheel-stage">
-            <div class="orbital-arc-glow"></div>
-            <div class="wheel-track" id="wheel-track"></div>
-        </div>
-    </section>
+        <!-- Footer -->
+        <footer class="bento-footer span-12">
+            Designed &amp; Engineered by Ramesh Jeenanth • Jaffna, Sri Lanka • 2026
+        </footer>
 
-    <!-- Certificate Lightbox Modal -->
+    </main>
+
+    <!-- Lightbox Modal -->
     <div id="cert-modal" class="modal-overlay" onclick="closeCertModal()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <div class="modal-title" id="modal-cert-title">Certificate Preview</div>
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <div class="modal-heading" id="modal-cert-title">Certificate Preview</div>
                 <div class="modal-actions">
-                    <a id="modal-new-tab" href="#" target="_blank" class="modal-open-tab">Open Full Screen ↗</a>
+                    <a id="modal-new-tab" href="#" target="_blank" class="modal-ext">Open Full Screen ↗</a>
                     <button class="modal-close" onclick="closeCertModal()">✕</button>
                 </div>
             </div>
-            <div class="modal-body" id="modal-cert-body"></div>
+            <div class="modal-stage" id="modal-cert-body"></div>
         </div>
     </div>
-
-    <!-- Contact Section -->
-    <section id="contact" class="reveal">
-        <div class="glass-panel contact-box">
-            <div class="section-subtitle">// 05. Connect</div>
-            <h2 class="section-title" style="margin-bottom: 15px;">Let's Build Something Intelligent</h2>
-            <p style="color: var(--text-muted); max-width: 620px; margin: 0 auto;">
-                Currently based in <strong>Jaffna, Sri Lanka</strong> and seeking internship opportunities in AI/ML, Data Science, or Software Engineering. Reach out directly or download my resume below.
-            </p>
-            <div class="social-grid">
-                <a href="mailto:r.jeenanth@gmail.com" class="social-card">r.jeenanth@gmail.com</a>
-                <a href="tel:+94766503078" class="social-card">+94 76 650 3078</a>
-                <button onclick="copyEmail()" class="social-card" id="copy-btn">Copy Email</button>
-                <a href="https://github.com/JeenanthR" target="_blank" class="social-card">GitHub</a>
-                <a href="https://www.linkedin.com/in/rameshjeenanth" target="_blank" class="social-card">LinkedIn</a>
-                <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="social-card" style="border-color: var(--accent-purple);">Download CV</a>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>Designed & Engineered by Ramesh Jeenanth • Jaffna, Sri Lanka • 2026</p>
-    </footer>
 
     <script>
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+        // Subtle Cursor Spotlight on Bento Tiles
+        document.querySelectorAll(".bento-tile").forEach(tile => {
+            tile.addEventListener("mousemove", e => {
+                const rect = tile.getBoundingClientRect();
+                tile.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                tile.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+            });
+        });
+
         const certificatesData = [
-            // AI & Cybersecurity (5)
             { title: "Agentic AI Certified Foundations Associate", issuer: "Oracle", category: "ai", type: "pdf", file: "Certificates/Agentic AI Certified Foundations Associate - Oracle.pdf" },
             { title: "AI/ML Engineer — Stage 1", issuer: "SLIIT", category: "ai", type: "pdf", file: "Certificates/SLIIT AIML Engineer Stage 1.pdf" },
             { title: "What Is Generative AI", issuer: "LinkedIn Learning", category: "ai", type: "pdf", file: "Certificates/CertificateOfCompletion_What Is Generative AI.pdf" },
             { title: "AI for Beginners", issuer: "HP LIFE", category: "ai", type: "pdf", file: "Certificates/AI for Beginners HP LIFE.pdf" },
             { title: "Introduction to Cybersecurity Awareness", issuer: "HP LIFE", category: "ai", type: "pdf", file: "Certificates/Introduction to Cybersecurity Awareness HP LIFE.pdf" },
 
-            // Python & Programming Basics (6)
             { title: "Python (Basic) Skill Certificate", issuer: "HackerRank", category: "python", type: "pdf", file: "Certificates/python_basic certificate.pdf" },
             { title: "Python Programming E-Certificate", issuer: "University of Moratuwa", category: "python", type: "pdf", file: "Certificates/Python_Programming_E-Certificate.pdf" },
             { title: "Python for Beginners E-Certificate", issuer: "University of Moratuwa", category: "python", type: "pdf", file: "Certificates/Python_for_Beginners_E-Certificate.pdf" },
@@ -1268,7 +1213,6 @@
             { title: "Introduction to Python", issuer: "Sololearn", category: "python", type: "pdf", file: "Certificates/Introduction to Python.pdf" },
             { title: "Programming Basics E-Certificate", issuer: "University of Moratuwa", category: "python", type: "pdf", file: "Certificates/Programming Basics E-Certificate.pdf" },
 
-            // Java, C++ & C# (7)
             { title: "Java (Basic) Skill Certificate", issuer: "HackerRank", category: "lang", type: "pdf", file: "Certificates/java_basic certificate HACKER_RANK.pdf" },
             { title: "Introduction to Java and Object-Oriented Programming", issuer: "Saylor Academy", category: "lang", type: "pdf", file: "Certificates/Introduction to Java and Object-Oriented Programming SAYLOR.pdf" },
             { title: "Introduction to Java", issuer: "Sololearn", category: "lang", type: "pdf", file: "Certificates/Introduction to Java.pdf" },
@@ -1277,14 +1221,12 @@
             { title: "C++ Programming Course", issuer: "Simplilearn", category: "lang", type: "pdf", file: "Certificates/C++ simplilearn.pdf" },
             { title: "Introduction to C++", issuer: "Sololearn", category: "lang", type: "pdf", file: "Certificates/Introduction to C++.pdf" },
 
-            // Web Development (5)
             { title: "Front-End Web Development E-Certificate", issuer: "University of Moratuwa", category: "web", type: "pdf", file: "Certificates/Front-End_Web_Development_E-Certificate.pdf.pdf" },
             { title: "Web Design for Beginners E-Certificate", issuer: "University of Moratuwa", category: "web", type: "pdf", file: "Certificates/Web_Design_for_Beginners_E-Certificate.pdf" },
             { title: "JavaScript (Basic) Skill Certificate", issuer: "HackerRank", category: "web", type: "pdf", file: "Certificates/javascript_basic certificate.pdf" },
             { title: "CSS Skill Certificate", issuer: "HackerRank", category: "web", type: "pdf", file: "Certificates/css certificate.pdf" },
             { title: "Web Development", issuer: "Sololearn", category: "web", type: "pdf", file: "Certificates/Web Development Sololearn.pdf" },
 
-            // Academic & Productivity (5)
             { title: "Certificate in Computer Science with Artificial Intelligence", issuer: "NIBM Sri Lanka", category: "academic", type: "img", file: "Certificates/Certificate in Computer Science with Artificial Intelligence (NIBM).jpg" },
             { title: "Diploma in English", issuer: "Academic Qualification", category: "academic", type: "img", file: "Certificates/Diploma in English.jpg" },
             { title: "Certificate Course in English", issuer: "Academic Qualification", category: "academic", type: "img", file: "Certificates/Certificate Course in English.jpg" },
@@ -1292,267 +1234,119 @@
             { title: "Getting Started with Microsoft Word", issuer: "Microsoft / Simplilearn", category: "academic", type: "pdf", file: "Certificates/Getting Started with Microsoft Word.pdf" }
         ];
 
-        let currentCertCategory = "all";
-        let activeCertList = [...certificatesData];
-        let activeWheelIndex = 0;
-        const renderedPdfCache = new Map();
+        let selectedCertCat = "all";
+        const pdfCache = new Map();
 
-        function setCertCategory(category, btn) {
-            currentCertCategory = category;
-            btn.parentElement.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        function setCertTab(category, btn) {
+            selectedCertCat = category;
+            btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            rebuildWheel();
+            renderCertVault();
         }
 
-        function rebuildWheel() {
-            const track = document.getElementById("wheel-track");
-            const searchQuery = document.getElementById("cert-search-input").value.toLowerCase().trim();
+        function renderCertVault() {
+            const grid = document.getElementById("certs-bento-grid");
+            const query = document.getElementById("cert-search-box").value.toLowerCase().trim();
 
-            activeCertList = certificatesData.filter(cert => {
-                const matchesCat = currentCertCategory === "all" || cert.category === currentCertCategory;
-                const matchesSearch = cert.title.toLowerCase().includes(searchQuery) || cert.issuer.toLowerCase().includes(searchQuery);
-                return matchesCat && matchesSearch;
+            const filtered = certificatesData.filter(c => {
+                const catMatch = selectedCertCat === "all" || c.category === selectedCertCat;
+                const searchMatch = c.title.toLowerCase().includes(query) || c.issuer.toLowerCase().includes(query);
+                return catMatch && searchMatch;
             });
 
-            track.innerHTML = "";
-            activeWheelIndex = 0;
+            grid.innerHTML = "";
 
-            if (activeCertList.length === 0) {
-                track.innerHTML = `<div style="color: var(--text-muted); text-align: center; padding-top: 140px;">No certificates matched your search.</div>`;
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; padding: 24px; color: var(--text-muted); text-align: center;">No certificates matched your search.</div>`;
                 return;
             }
 
-            activeCertList.forEach((cert, idx) => {
-                const card = document.createElement("div");
-                card.className = "wheel-card";
-                card.dataset.index = idx;
+            filtered.forEach((cert, idx) => {
+                const tile = document.createElement("div");
+                tile.className = "cert-item-tile";
+                tile.onclick = () => openCertModal(cert.title, cert.file, cert.type);
 
-                card.onclick = () => {
-                    if (idx === activeWheelIndex) {
-                        openCertModal(cert.title, cert.file, cert.type);
-                    } else {
-                        activeWheelIndex = idx;
-                        updateWheelTransforms();
-                    }
-                };
+                const canvasId = `bento-pdf-${idx}-${Math.random().toString(36).substring(2, 7)}`;
+                const preview = cert.type === "img"
+                    ? `<img src="${cert.file}" alt="${cert.title}" loading="lazy">`
+                    : `<span class="pdf-wait" id="wait-${canvasId}">Loading preview...</span><canvas id="${canvasId}"></canvas>`;
 
-                const safeId = `pdf-canvas-${idx}-${Math.random().toString(36).substring(2, 7)}`;
-                let previewHTML = "";
-
-                if (cert.type === "img") {
-                    previewHTML = `
-                        <img src="${cert.file}" alt="${cert.title}" loading="lazy">
-                        <div class="cert-hover-overlay"><span class="cert-hover-pill">View Certificate</span></div>
-                    `;
-                } else {
-                    previewHTML = `
-                        <span class="thumb-loader" id="loader-${safeId}">Rendering preview...</span>
-                        <canvas id="${safeId}"></canvas>
-                        <div class="cert-hover-overlay"><span class="cert-hover-pill">View Certificate</span></div>
-                    `;
-                }
-
-                card.innerHTML = `
+                tile.innerHTML = `
                     <div>
-                        <div class="cert-thumb-wrapper">${previewHTML}</div>
-                        <div class="cert-meta">
-                            <span class="cert-issuer">${cert.issuer}</span>
-                            <span class="cert-type-tag">${cert.type.toUpperCase()}</span>
-                        </div>
-                        <div class="cert-title">${cert.title}</div>
+                        <div class="cert-preview-box">${preview}</div>
+                        <div class="cert-issuer-lbl">${cert.issuer} • ${cert.type.toUpperCase()}</div>
+                        <div class="cert-name-lbl">${cert.title}</div>
                     </div>
                 `;
 
-                track.appendChild(card);
+                grid.appendChild(tile);
 
                 if (cert.type === "pdf") {
-                    renderPdfThumbnail(cert.file, safeId);
-                }
-            });
-
-            updateWheelTransforms();
-        }
-
-        function updateWheelTransforms() {
-            const cards = document.querySelectorAll(".wheel-card");
-            const total = cards.length;
-            if (total === 0) return;
-
-            cards.forEach((card, idx) => {
-                let offset = idx - activeWheelIndex;
-                if (total > 4) {
-                    if (offset > total / 2) offset -= total;
-                    if (offset < -total / 2) offset += total;
-                }
-
-                const absOffset = Math.abs(offset);
-                card.classList.toggle("is-center", offset === 0);
-
-                if (absOffset > 3) {
-                    card.style.opacity = "0";
-                    card.style.pointerEvents = "none";
-                    card.style.transform = `translate3d(${offset * 220}px, 60px, -450px) rotateY(${-offset * 35}deg) scale(0.6)`;
-                } else {
-                    const translateX = offset * 245;
-                    const translateY = Math.pow(absOffset, 1.6) * 18;
-                    const translateZ = -absOffset * 135;
-                    const rotateY = -offset * 24;
-                    const rotateZ = offset * 3.5;
-                    const scale = Math.max(0.72, 1 - absOffset * 0.11);
-
-                    card.style.opacity = offset === 0 ? "1" : Math.max(0.35, 1 - absOffset * 0.24);
-                    card.style.pointerEvents = "auto";
-                    card.style.zIndex = 50 - absOffset;
-                    card.style.transform = `translate3d(${translateX}px, ${translateY}px, ${translateZ}px) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`;
+                    renderPdfThumb(cert.file, canvasId);
                 }
             });
         }
 
-        function rotateWheel(step) {
-            const total = activeCertList.length;
-            if (total === 0) return;
-            activeWheelIndex = (activeWheelIndex + step + total) % total;
-            updateWheelTransforms();
-        }
-
-        // Mouse Wheel & Touch Swipe Support
-        const wheelStage = document.getElementById("wheel-stage");
-        let wheelCooldown = false;
-
-        wheelStage.addEventListener("wheel", (e) => {
-            if (Math.abs(e.deltaY) > 10 || Math.abs(e.deltaX) > 10) {
-                e.preventDefault();
-                if (wheelCooldown) return;
-                wheelCooldown = true;
-                const dir = (e.deltaY + e.deltaX) > 0 ? 1 : -1;
-                rotateWheel(dir);
-                setTimeout(() => { wheelCooldown = false; }, 180);
-            }
-        }, { passive: false });
-
-        let touchStartX = 0;
-        wheelStage.addEventListener("touchstart", (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
-
-        wheelStage.addEventListener("touchend", (e) => {
-            const touchEndX = e.changedTouches[0].screenX;
-            const diff = touchStartX - touchEndX;
-            if (Math.abs(diff) > 35) {
-                rotateWheel(diff > 0 ? 1 : -1);
-            }
-        }, { passive: true });
-
-        async function renderPdfThumbnail(pdfUrl, canvasId) {
+        async function renderPdfThumb(pdfUrl, canvasId) {
             try {
                 const canvas = document.getElementById(canvasId);
-                const loader = document.getElementById(`loader-${canvasId}`);
+                const wait = document.getElementById(`wait-${canvasId}`);
                 if (!canvas) return;
 
-                if (renderedPdfCache.has(pdfUrl)) {
+                if (pdfCache.has(pdfUrl)) {
                     const img = new Image();
-                    img.src = renderedPdfCache.get(pdfUrl);
+                    img.src = pdfCache.get(pdfUrl);
                     img.onload = () => {
                         canvas.replaceWith(img);
-                        if (loader) loader.remove();
+                        if (wait) wait.remove();
                     };
                     return;
                 }
 
-                const loadingTask = pdfjsLib.getDocument(encodeURI(pdfUrl));
-                const pdf = await loadingTask.promise;
+                const pdf = await pdfjsLib.getDocument(encodeURI(pdfUrl)).promise;
                 const page = await pdf.getPage(1);
-
-                const viewport = page.getViewport({ scale: 0.7 });
-                const context = canvas.getContext("2d");
-                canvas.height = viewport.height;
+                const viewport = page.getViewport({ scale: 0.65 });
                 canvas.width = viewport.width;
+                canvas.height = viewport.height;
 
-                await page.render({ canvasContext: context, viewport: viewport }).promise;
-                if (loader) loader.remove();
-
-                renderedPdfCache.set(pdfUrl, canvas.toDataURL("image/jpeg", 0.85));
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                if (wait) wait.remove();
+                pdfCache.set(pdfUrl, canvas.toDataURL("image/jpeg", 0.85));
             } catch (err) {
-                const loader = document.getElementById(`loader-${canvasId}`);
-                if (loader) loader.textContent = "Click to View PDF";
+                const wait = document.getElementById(`wait-${canvasId}`);
+                if (wait) wait.textContent = "Click to View PDF";
             }
         }
 
-        rebuildWheel();
+        renderCertVault();
 
-        // Typing Animation
-        const roles = [
-            "AI & Machine Learning Intern Candidate",
-            "Computer Science Undergraduate @ NIBM",
-            "Computer Vision & RAG Developer",
-            "IoT & Software Engineering Builder"
-        ];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typedText = document.getElementById("typed-text");
+        // Filter Bento Projects
+        function filterBentoProjects(category, btn) {
+            btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
 
-        function typeEffect() {
-            const currentRole = roles[roleIndex];
-            if (isDeleting) {
-                typedText.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typedText.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let speed = isDeleting ? 40 : 75;
-            if (!isDeleting && charIndex === currentRole.length) {
-                speed = 1800;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                speed = 400;
-            }
-            setTimeout(typeEffect, speed);
-        }
-        typeEffect();
-
-        // Project Filter Logic
-        function filterProjects(category, clickedBtn) {
-            const parentSection = clickedBtn.closest("section");
-            parentSection.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-            clickedBtn.classList.add("active");
-
-            parentSection.querySelectorAll(".project-card").forEach(card => {
-                if (category === "all" || card.getAttribute("data-category") === category) {
-                    card.style.display = "flex";
-                } else {
-                    card.style.display = "none";
-                }
+            document.querySelectorAll(".project-bento").forEach(card => {
+                card.style.display = (category === "all" || card.dataset.category === category) ? "flex" : "none";
             });
         }
 
-        // Certificate Modal Viewer
+        // Lightbox Modal
         function openCertModal(title, filePath, fileType) {
             const modal = document.getElementById("cert-modal");
-            const modalTitle = document.getElementById("modal-cert-title");
-            const modalBody = document.getElementById("modal-cert-body");
-            const newTabLink = document.getElementById("modal-new-tab");
+            document.getElementById("modal-cert-title").textContent = title;
+            document.getElementById("modal-new-tab").href = encodeURI(filePath);
+            const stage = document.getElementById("modal-cert-body");
 
-            modalTitle.textContent = title;
-            newTabLink.href = encodeURI(filePath);
-
-            if (fileType === "img") {
-                modalBody.innerHTML = `<img src="${encodeURI(filePath)}" alt="${title}">`;
-            } else {
-                modalBody.innerHTML = `<iframe src="${encodeURI(filePath)}" title="${title}"></iframe>`;
-            }
+            stage.innerHTML = fileType === "img"
+                ? `<img src="${encodeURI(filePath)}" alt="${title}">`
+                : `<iframe src="${encodeURI(filePath)}" title="${title}"></iframe>`;
 
             modal.classList.add("open");
             document.body.style.overflow = "hidden";
         }
 
         function closeCertModal() {
-            const modal = document.getElementById("cert-modal");
-            modal.classList.remove("open");
+            document.getElementById("cert-modal").classList.remove("open");
             document.getElementById("modal-cert-body").innerHTML = "";
             document.body.style.overflow = "auto";
         }
@@ -1561,88 +1355,12 @@
             if (e.key === "Escape") closeCertModal();
         });
 
-        // Copy Email Button
-        function copyEmail() {
+        function copyEmailBento() {
             navigator.clipboard.writeText("r.jeenanth@gmail.com");
-            const btn = document.getElementById("copy-btn");
-            btn.textContent = "Copied!";
-            setTimeout(() => {
-                btn.textContent = "Copy Email";
-            }, 2500);
+            const lbl = document.getElementById("bento-copy-label");
+            lbl.textContent = "Copied: r.jeenanth@gmail.com";
+            setTimeout(() => { lbl.textContent = "Click to Copy Email Address"; }, 2400);
         }
-
-        // Scroll Reveal
-        function reveal() {
-            const reveals = document.querySelectorAll(".reveal");
-            reveals.forEach(el => {
-                const windowHeight = window.innerHeight;
-                const elementTop = el.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 90) {
-                    el.classList.add("active");
-                }
-            });
-        }
-        window.addEventListener("scroll", reveal);
-        reveal();
-
-        // Interactive Neural Network Background
-        const canvas = document.getElementById("bg-canvas");
-        const ctx = canvas.getContext("2d");
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener("resize", resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.6;
-                this.vy = (Math.random() - 0.5) * 0.6;
-                this.size = 2;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw() {
-                ctx.fillStyle = "rgba(0, 242, 254, 0.4)";
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-
-        for (let i = 0; i < 65; i++) particles.push(new Particle());
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            for (let i = 0; i < particles.length; i++) {
-                particles[i].update();
-                particles[i].draw();
-                for (let j = i; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 130) {
-                        ctx.strokeStyle = `rgba(0, 242, 254, ${0.15 - dist / 900})`;
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.stroke();
-                    }
-                }
-            }
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
     </script>
 </body>
 </html>
