@@ -704,23 +704,6 @@
             border-color: var(--accent-highlight);
         }
 
-        .live-cta {
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--accent-highlight);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            border-bottom: 1px solid var(--accent-highlight);
-            padding-bottom: 2px;
-            transition: opacity 0.2s;
-        }
-
-        .live-cta:hover {
-            opacity: 0.8;
-        }
-
         /* Certificates Grid */
         .certs-editorial-grid {
             display: grid;
@@ -1316,7 +1299,6 @@
                                     <span class="tech-pill">JavaScript</span>
                                 </div>
                                 <div class="entry-actions">
-                                    <a href="https://t.me/YTubeFetch_bot" target="_blank" class="live-cta">Live Bot ↗</a>
                                     <a href="https://github.com/JeenanthR/YTubeFetch" target="_blank" class="github-cta">View Source on GitHub ↗</a>
                                 </div>
                             </div>
@@ -1326,22 +1308,28 @@
                         <article class="project-entry" data-category="software">
                             <div class="entry-top">
                                 <div>
-                                    <div class="entry-number-cat">03 / Serverless • Cloud Webhooks • Bot API</div>
-                                    <h3 class="entry-title">InstaMediaFetch — Serverless Instagram Media Downloader Bot</h3>
+                                    <div class="entry-number-cat">03 / Serverless • Cloud Webhooks • Media Extraction</div>
+                                    <h3 class="entry-title">Insta Media Fetch — Ad-Free Instagram Media Downloader</h3>
                                 </div>
-                                <img src="Insta.jpeg" alt="InstaMediaFetch Logo" class="entry-logo" onerror="this.style.display='none'">
+                                <img src="Insta.jpeg" alt="Insta Media Fetch Logo" class="entry-logo" onerror="this.style.display='none'">
                             </div>
-                            <div class="entry-lead">Instant public Instagram photo, reel, and carousel downloader built on a 100% serverless webhook architecture.</div>
+                            <div class="entry-lead">Fast, lightweight media extraction tool delivering direct, ad-free downloads for public Instagram Reels, Videos, Photos, and Carousel posts.</div>
                             <p class="entry-desc">
-                                Developed a zero-downtime Telegram bot using Node.js and Vercel Serverless Functions to fetch and deliver public Instagram photos, reels, and multi-item carousels directly in chat. Implemented automatic URL sanitization and an array-buffer streaming fallback mechanism to bypass CDN restrictions and ensure reliable media delivery.
+                                A fast, lightweight media extraction tool built with Node.js and REST APIs that fetches and delivers direct, ad-free downloads for public Instagram Reels, Videos, Photos, and Carousel posts.
                             </p>
+                            <ul class="entry-highlights">
+                                <li><strong>Ad-Free Media Delivery:</strong> Provides clean, direct media download links without pop-up ads, trackers, or third-party redirects.</li>
+                                <li><strong>Multi-Format Extraction:</strong> Supports high-resolution Reels (MP4), IGTV/Videos, Photos (HD JPG), and Multi-Slide Carousels from a single post URL.</li>
+                                <li><strong>URL Parsing &amp; Metadata Preview:</strong> Validates instagram.com post/reel links, extracts media metadata, and displays instant previews before downloading.</li>
+                                <li><strong>Fast &amp; Responsive Workflow:</strong> Built with asynchronous API handling and clean error validation for private or invalid links.</li>
+                            </ul>
                             <div class="entry-bottom">
                                 <div class="entry-stack">
                                     <span class="tech-pill">Node.js</span>
-                                    <span class="tech-pill">Telegram Bot API</span>
-                                    <span class="tech-pill">Vercel Serverless Functions</span>
-                                    <span class="tech-pill">Axios</span>
-                                    <span class="tech-pill">REST Webhooks</span>
+                                    <span class="tech-pill">JavaScript</span>
+                                    <span class="tech-pill">REST APIs</span>
+                                    <span class="tech-pill">HTML/CSS</span>
+                                    <span class="tech-pill">Serverless</span>
                                 </div>
                                 <div class="entry-actions">
                                     <a href="https://github.com/JeenanthR/InstaMediaFetch" target="_blank" class="github-cta">View Source on GitHub ↗</a>
