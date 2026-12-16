@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ramesh Jeenanth — BSc (Hons) Computer Science with Artificial Intelligence undergraduate at NIBM, Sri Lanka. Portfolio featuring Computer Vision biometrics, RAG platforms, serverless bots, IoT robotics, and 28 verified certifications.">
-    <meta name="keywords" content="Ramesh Jeenanth, AI Engineer, Computer Science, NIBM Sri Lanka, Computer Vision, OpenCV, RAG, InstaMediaFetch, YTubeFetch, Serverless, IoT Robotics, Python, Java, Portfolio">
+    <meta name="description" content="Ramesh Jeenanth — BSc (Hons) Computer Science with Artificial Intelligence undergraduate at NIBM, Sri Lanka. Creator of PalmSense, an end-to-end biometric verification and RAG platform.">
+    <meta name="keywords" content="Ramesh Jeenanth, AI Engineer, Computer Science, NIBM Sri Lanka, PalmSense, Computer Vision, OpenCV, RAG, InstaMediaFetch, YTubeFetch, Serverless, IoT Robotics, Python, Java">
     <meta name="author" content="Ramesh Jeenanth">
     <meta name="theme-color" content="#fafaf9">
 
     <!-- OpenGraph / Social Link Preview -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ramesh Jeenanth — AI & Computer Science Portfolio">
-    <meta property="og:description" content="2nd Year BSc (Hons) CS with AI Undergraduate @ NIBM. Building Computer Vision biometrics, RAG platforms, serverless Telegram bots, and autonomous IoT robotics.">
+    <meta property="og:description" content="Built PalmSense, an end-to-end biometric verification and RAG platform using OpenCV and Python with live FAR/FRR and latency monitoring.">
     <meta property="og:image" content="https://jeenanthr.github.io/github.io/Profile.png">
     <meta property="og:url" content="https://jeenanthr.github.io/github.io/">
     <meta name="twitter:card" content="summary_large_image">
@@ -245,15 +245,60 @@
         }
 
         .hero-subline {
-            font-size: 1.12rem;
+            font-size: 1.1rem;
             color: var(--text-secondary);
-            max-width: 620px;
-            margin-bottom: 32px;
+            max-width: 630px;
+            margin-bottom: 22px;
         }
 
         .hero-subline strong {
             color: var(--text-primary);
             font-weight: 600;
+        }
+
+        /* Flagship Spotlight Callout in Hero */
+        .flagship-callout {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-left: 3px solid var(--accent-highlight);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 28px;
+            max-width: 630px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .flagship-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            color: var(--accent-highlight);
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .flagship-label a {
+            color: var(--text-primary);
+            text-decoration: none;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .flagship-label a:hover {
+            color: var(--accent-highlight);
+            border-color: var(--accent-highlight);
+        }
+
+        .flagship-pitch {
+            font-size: 0.94rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .flagship-pitch strong {
+            color: var(--text-primary);
         }
 
         .hero-actions {
@@ -363,10 +408,10 @@
 
         .figure-num {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 2rem;
+            font-size: 1.85rem;
             font-weight: 700;
             letter-spacing: -0.03em;
-            line-height: 1.1;
+            line-height: 1.15;
             margin-bottom: 6px;
         }
 
@@ -578,9 +623,17 @@
             transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
+        .project-entry.featured-entry {
+            border-color: var(--accent-highlight);
+        }
+
         .project-entry:hover {
             transform: translateY(-3px);
             border-color: var(--text-muted);
+        }
+
+        .project-entry.featured-entry:hover {
+            border-color: var(--accent-highlight);
         }
 
         .entry-top {
@@ -597,6 +650,19 @@
             color: var(--accent-highlight);
             text-transform: uppercase;
             margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .featured-pill {
+            background: var(--accent-badge-bg);
+            color: var(--accent-badge-text);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
         }
 
         .entry-title {
@@ -1060,7 +1126,7 @@
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Capabilities</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#certificates">Credentials (28)</a></li>
+                <li><a href="#certificates">Credentials</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
@@ -1085,13 +1151,24 @@
                 <h1 class="hero-headline">Building practical AI, computer vision &amp; serverless systems.</h1>
 
                 <p class="hero-subline">
-                    I am <strong>Ramesh Jeenanth</strong>, a 2nd Year undergraduate pursuing a <strong>BSc (Hons) in Computer Science with Artificial Intelligence</strong> at NIBM, Sri Lanka. I design biometric verification pipelines, RAG-powered applications, serverless Telegram bots, and autonomous IoT robotics.
+                    I am <strong>Ramesh Jeenanth</strong>, a 2nd Year undergraduate pursuing a <strong>BSc (Hons) in Computer Science with Artificial Intelligence</strong> at NIBM, Sri Lanka.
                 </p>
+
+                <!-- Flagship Result Spotlight -->
+                <div class="flagship-callout">
+                    <div class="flagship-label">
+                        <span>★ Flagship Project Spotlight</span>
+                        <a href="#projects">Inspect Architecture ↓</a>
+                    </div>
+                    <p class="flagship-pitch">
+                        Built <strong>PalmSense</strong>, an end-to-end biometric verification and RAG platform using OpenCV and Python that achieves real-time 1:1 palmprint authentication with live FAR/FRR and latency monitoring.
+                    </p>
+                </div>
 
                 <div class="hero-actions">
                     <a href="Ramesh_Jeenanth_CV.pdf" download="Ramesh_Jeenanth_CV.pdf" class="btn-solid">Download CV (PDF)</a>
-                    <a href="#projects" class="btn-outline">Selected Projects</a>
-                    <a href="#certificates" class="btn-outline">28 Verified Credentials</a>
+                    <a href="#projects" class="btn-outline">Explore Projects</a>
+                    <a href="https://github.com/JeenanthR" target="_blank" class="btn-outline">GitHub ↗</a>
                 </div>
             </div>
 
@@ -1109,16 +1186,16 @@
         <!-- Key Figures Row -->
         <div class="figures-row reveal">
             <div class="figure-cell">
+                <div class="figure-num">PalmSense</div>
+                <div class="figure-desc">Real-time 1:1 OpenCV Biometrics &amp; RAG System</div>
+            </div>
+            <div class="figure-cell">
                 <div class="figure-num">2nd Year</div>
-                <div class="figure-desc">BSc (Hons) CS with AI (Expected 2028)</div>
+                <div class="figure-desc">BSc (Hons) CS with AI @ NIBM (Expected 2028)</div>
             </div>
             <div class="figure-cell">
                 <div class="figure-num">5 Systems</div>
-                <div class="figure-desc">AI, Serverless Bots, IoT &amp; Java Apps</div>
-            </div>
-            <div class="figure-cell">
-                <div class="figure-num">28 Certs</div>
-                <div class="figure-desc">Oracle, SLIIT, NIBM, UoM &amp; HackerRank</div>
+                <div class="figure-desc">AI, Serverless Bots, IoT &amp; Java Software</div>
             </div>
             <div class="figure-cell">
                 <div class="figure-num">7 Languages</div>
@@ -1226,7 +1303,7 @@
                 <div class="section-label-col">
                     <span class="sec-index">03 — PORTFOLIO</span>
                     <h2 class="sec-heading">Selected Projects</h2>
-                    <p class="sec-summary">Five end-to-end systems spanning AI biometrics, serverless cloud automation, IoT robotics, and desktop engineering.</p>
+                    <p class="sec-summary">Led by PalmSense, spanning AI biometrics, serverless cloud automation, IoT robotics, and desktop engineering.</p>
                 </div>
 
                 <div>
@@ -1240,30 +1317,34 @@
                     </div>
 
                     <div class="projects-list">
-                        <!-- Project 01: PalmSense -->
-                        <article class="project-entry" data-category="ai">
+                        <!-- Project 01: PalmSense (Flagship) -->
+                        <article class="project-entry featured-entry" data-category="ai">
                             <div class="entry-top">
                                 <div>
-                                    <div class="entry-number-cat">01 / AI • Biometrics • RAG</div>
+                                    <div class="entry-number-cat">
+                                        <span>01 / AI • Biometrics • RAG</span>
+                                        <span class="featured-pill">★ Featured Flagship</span>
+                                    </div>
                                     <h3 class="entry-title">PalmSense — Biometric Auth &amp; AI Palmistry</h3>
                                 </div>
                             </div>
+                            <div class="entry-lead">End-to-end biometric verification and RAG platform achieving real-time 1:1 palmprint authentication with live FAR, FRR, and latency monitoring.</div>
                             <p class="entry-desc">
-                                End-to-end Streamlit platform combining digital image processing and Retrieval-Augmented Generation (RAG) for 1:1 palmprint identity verification and contextual AI palm reading.
+                                Engineered a full-stack Streamlit platform combining OpenCV digital image processing and Retrieval-Augmented Generation (RAG) for secure palmprint identity verification and contextual AI palm reading.
                             </p>
                             <ul class="entry-highlights">
-                                <li>Automated hand &amp; palm-line segmentation using OpenCV</li>
-                                <li>Encrypted biometric template storage in SQLite</li>
-                                <li>Multi-language (i18n) UI &amp; live FAR, FRR, and latency dashboard</li>
+                                <li><strong>Computer Vision Pipeline:</strong> Automated hand &amp; palm-line segmentation and feature extraction using OpenCV and NumPy</li>
+                                <li><strong>Security &amp; Evaluation Metrics:</strong> Encrypted biometric template storage in SQLite with real-time FAR, FRR, and inference latency tracking</li>
+                                <li><strong>Contextual RAG &amp; Localization:</strong> Grounded LLM palm-reading synthesis paired with a multi-language (i18n) interface</li>
                             </ul>
                             <div class="entry-bottom">
                                 <div class="entry-stack">
                                     <span class="tech-pill">Python</span>
-                                    <span class="tech-pill">Streamlit</span>
                                     <span class="tech-pill">OpenCV</span>
-                                    <span class="tech-pill">NumPy</span>
-                                    <span class="tech-pill">SQLite</span>
+                                    <span class="tech-pill">RAG</span>
                                     <span class="tech-pill">LLM API</span>
+                                    <span class="tech-pill">Streamlit</span>
+                                    <span class="tech-pill">SQLite</span>
                                 </div>
                                 <div class="entry-actions">
                                     <a href="https://github.com/JeenanthR/Palmsense" target="_blank" class="github-cta">View Source on GitHub ↗</a>
@@ -1399,24 +1480,24 @@
             </div>
         </section>
 
-        <!-- Section 04: Verified Credentials -->
+        <!-- Section 04: Verified Credentials (Curated Highlights Default + Full Archive Toggle) -->
         <section id="certificates" class="editorial-section reveal">
             <div class="section-grid">
                 <div class="section-label-col">
                     <span class="sec-index">04 — CREDENTIALS</span>
-                    <h2 class="sec-heading">Certifications &amp; Diplomas (28)</h2>
-                    <p class="sec-summary">Verified industry and academic credentials across AI, Python, Java, C++, C#, Web Development, and English.</p>
+                    <h2 class="sec-heading">Verified Credentials</h2>
+                    <p class="sec-summary">Highlighted core certifications across Agentic AI, Machine Learning, and programming, with full archive access.</p>
                 </div>
 
                 <div>
                     <div class="filter-toolbar">
                         <div class="pill-tabs">
-                            <button type="button" class="tab-pill active" onclick="setCertCategory('all', this)">All (28)</button>
-                            <button type="button" class="tab-pill" onclick="setCertCategory('ai', this)">AI &amp; Security (5)</button>
-                            <button type="button" class="tab-pill" onclick="setCertCategory('python', this)">Python (6)</button>
-                            <button type="button" class="tab-pill" onclick="setCertCategory('lang', this)">Java, C++ &amp; C# (7)</button>
-                            <button type="button" class="tab-pill" onclick="setCertCategory('web', this)">Web Dev (5)</button>
-                            <button type="button" class="tab-pill" onclick="setCertCategory('academic', this)">Academic (5)</button>
+                            <button type="button" class="tab-pill active" onclick="setCertCategory('featured', this)">Core Highlights (6)</button>
+                            <button type="button" class="tab-pill" onclick="setCertCategory('ai', this)">AI &amp; Security</button>
+                            <button type="button" class="tab-pill" onclick="setCertCategory('python', this)">Python</button>
+                            <button type="button" class="tab-pill" onclick="setCertCategory('lang', this)">Java, C++ &amp; C#</button>
+                            <button type="button" class="tab-pill" onclick="setCertCategory('web', this)">Web Dev</button>
+                            <button type="button" class="tab-pill" onclick="setCertCategory('all', this)">Full Archive (28)</button>
                         </div>
 
                         <input type="text" id="cert-search" class="editorial-search" placeholder="Search credentials..." oninput="renderCredentials()">
@@ -1512,43 +1593,44 @@
             });
         }
 
-        // Verified certificates dataset (28 items)
+        // Verified certificates dataset (28 items, 6 flagged as featured core highlights)
         const certificatesData = [
-            { title: "Agentic AI Certified Foundations Associate", issuer: "Oracle", category: "ai", type: "pdf", file: "Certificates/Agentic AI Certified Foundations Associate - Oracle.pdf" },
-            { title: "AI/ML Engineer — Stage 1", issuer: "SLIIT", category: "ai", type: "pdf", file: "Certificates/SLIIT AIML Engineer Stage 1.pdf" },
-            { title: "What Is Generative AI", issuer: "LinkedIn Learning", category: "ai", type: "pdf", file: "Certificates/CertificateOfCompletion_What Is Generative AI.pdf" },
-            { title: "AI for Beginners", issuer: "HP LIFE", category: "ai", type: "pdf", file: "Certificates/AI for Beginners HP LIFE.pdf" },
-            { title: "Introduction to Cybersecurity Awareness", issuer: "HP LIFE", category: "ai", type: "pdf", file: "Certificates/Introduction to Cybersecurity Awareness HP LIFE.pdf" },
+            { title: "Agentic AI Certified Foundations Associate", issuer: "Oracle", category: "ai", featured: true, type: "pdf", file: "Certificates/Agentic AI Certified Foundations Associate - Oracle.pdf" },
+            { title: "AI/ML Engineer — Stage 1", issuer: "SLIIT", category: "ai", featured: true, type: "pdf", file: "Certificates/SLIIT AIML Engineer Stage 1.pdf" },
+            { title: "Certificate in Computer Science with Artificial Intelligence", issuer: "NIBM Sri Lanka", category: "academic", featured: true, type: "img", file: "Certificates/Certificate in Computer Science with Artificial Intelligence (NIBM).jpg" },
+            { title: "Python Programming E-Certificate", issuer: "University of Moratuwa", category: "python", featured: true, type: "pdf", file: "Certificates/Python_Programming_E-Certificate.pdf" },
+            { title: "Python (Basic) Skill Certificate", issuer: "HackerRank", category: "python", featured: true, type: "pdf", file: "Certificates/python_basic certificate.pdf" },
+            { title: "Java (Basic) Skill Certificate", issuer: "HackerRank", category: "lang", featured: true, type: "pdf", file: "Certificates/java_basic certificate HACKER_RANK.pdf" },
 
-            { title: "Python (Basic) Skill Certificate", issuer: "HackerRank", category: "python", type: "pdf", file: "Certificates/python_basic certificate.pdf" },
-            { title: "Python Programming E-Certificate", issuer: "University of Moratuwa", category: "python", type: "pdf", file: "Certificates/Python_Programming_E-Certificate.pdf" },
-            { title: "Python for Beginners E-Certificate", issuer: "University of Moratuwa", category: "python", type: "pdf", file: "Certificates/Python_for_Beginners_E-Certificate.pdf" },
-            { title: "Programming with Python 3.X", issuer: "Simplilearn", category: "python", type: "pdf", file: "Certificates/Programming with Python 3.X.pdf" },
-            { title: "Introduction to Python", issuer: "Sololearn", category: "python", type: "pdf", file: "Certificates/Introduction to Python.pdf" },
-            { title: "Programming Basics E-Certificate", issuer: "University of Moratuwa", category: "python", type: "pdf", file: "Certificates/Programming Basics E-Certificate.pdf" },
+            { title: "What Is Generative AI", issuer: "LinkedIn Learning", category: "ai", featured: false, type: "pdf", file: "Certificates/CertificateOfCompletion_What Is Generative AI.pdf" },
+            { title: "AI for Beginners", issuer: "HP LIFE", category: "ai", featured: false, type: "pdf", file: "Certificates/AI for Beginners HP LIFE.pdf" },
+            { title: "Introduction to Cybersecurity Awareness", issuer: "HP LIFE", category: "ai", featured: false, type: "pdf", file: "Certificates/Introduction to Cybersecurity Awareness HP LIFE.pdf" },
 
-            { title: "Java (Basic) Skill Certificate", issuer: "HackerRank", category: "lang", type: "pdf", file: "Certificates/java_basic certificate HACKER_RANK.pdf" },
-            { title: "Introduction to Java and Object-Oriented Programming", issuer: "Saylor Academy", category: "lang", type: "pdf", file: "Certificates/Introduction to Java and Object-Oriented Programming SAYLOR.pdf" },
-            { title: "Introduction to Java", issuer: "Sololearn", category: "lang", type: "pdf", file: "Certificates/Introduction to Java.pdf" },
-            { title: "C# (Basic) Skill Certificate", issuer: "HackerRank", category: "lang", type: "pdf", file: "Certificates/c_sharp_basic certificate.pdf" },
-            { title: "C++ Programming Certificate", issuer: "Saylor Academy", category: "lang", type: "pdf", file: "Certificates/C++ Saylor Academy.pdf" },
-            { title: "C++ Programming Course", issuer: "Simplilearn", category: "lang", type: "pdf", file: "Certificates/C++ simplilearn.pdf" },
-            { title: "Introduction to C++", issuer: "Sololearn", category: "lang", type: "pdf", file: "Certificates/Introduction to C++.pdf" },
+            { title: "Python for Beginners E-Certificate", issuer: "University of Moratuwa", category: "python", featured: false, type: "pdf", file: "Certificates/Python_for_Beginners_E-Certificate.pdf" },
+            { title: "Programming with Python 3.X", issuer: "Simplilearn", category: "python", featured: false, type: "pdf", file: "Certificates/Programming with Python 3.X.pdf" },
+            { title: "Introduction to Python", issuer: "Sololearn", category: "python", featured: false, type: "pdf", file: "Certificates/Introduction to Python.pdf" },
+            { title: "Programming Basics E-Certificate", issuer: "University of Moratuwa", category: "python", featured: false, type: "pdf", file: "Certificates/Programming Basics E-Certificate.pdf" },
 
-            { title: "Front-End Web Development E-Certificate", issuer: "University of Moratuwa", category: "web", type: "pdf", file: "Certificates/Front-End_Web_Development_E-Certificate.pdf.pdf" },
-            { title: "Web Design for Beginners E-Certificate", issuer: "University of Moratuwa", category: "web", type: "pdf", file: "Certificates/Web_Design_for_Beginners_E-Certificate.pdf" },
-            { title: "JavaScript (Basic) Skill Certificate", issuer: "HackerRank", category: "web", type: "pdf", file: "Certificates/javascript_basic certificate.pdf" },
-            { title: "CSS Skill Certificate", issuer: "HackerRank", category: "web", type: "pdf", file: "Certificates/css certificate.pdf" },
-            { title: "Web Development", issuer: "Sololearn", category: "web", type: "pdf", file: "Certificates/Web Development Sololearn.pdf" },
+            { title: "Introduction to Java and Object-Oriented Programming", issuer: "Saylor Academy", category: "lang", featured: false, type: "pdf", file: "Certificates/Introduction to Java and Object-Oriented Programming SAYLOR.pdf" },
+            { title: "Introduction to Java", issuer: "Sololearn", category: "lang", featured: false, type: "pdf", file: "Certificates/Introduction to Java.pdf" },
+            { title: "C# (Basic) Skill Certificate", issuer: "HackerRank", category: "lang", featured: false, type: "pdf", file: "Certificates/c_sharp_basic certificate.pdf" },
+            { title: "C++ Programming Certificate", issuer: "Saylor Academy", category: "lang", featured: false, type: "pdf", file: "Certificates/C++ Saylor Academy.pdf" },
+            { title: "C++ Programming Course", issuer: "Simplilearn", category: "lang", featured: false, type: "pdf", file: "Certificates/C++ simplilearn.pdf" },
+            { title: "Introduction to C++", issuer: "Sololearn", category: "lang", featured: false, type: "pdf", file: "Certificates/Introduction to C++.pdf" },
 
-            { title: "Certificate in Computer Science with Artificial Intelligence", issuer: "NIBM Sri Lanka", category: "academic", type: "img", file: "Certificates/Certificate in Computer Science with Artificial Intelligence (NIBM).jpg" },
-            { title: "Diploma in English", issuer: "Academic Qualification", category: "academic", type: "img", file: "Certificates/Diploma in English.jpg" },
-            { title: "Certificate Course in English", issuer: "Academic Qualification", category: "academic", type: "img", file: "Certificates/Certificate Course in English.jpg" },
-            { title: "Introduction to Microsoft Excel", issuer: "Microsoft / Simplilearn", category: "academic", type: "pdf", file: "Certificates/Introduction to Microsoft Excel.pdf" },
-            { title: "Getting Started with Microsoft Word", issuer: "Microsoft / Simplilearn", category: "academic", type: "pdf", file: "Certificates/Getting Started with Microsoft Word.pdf" }
+            { title: "Front-End Web Development E-Certificate", issuer: "University of Moratuwa", category: "web", featured: false, type: "pdf", file: "Certificates/Front-End_Web_Development_E-Certificate.pdf.pdf" },
+            { title: "Web Design for Beginners E-Certificate", issuer: "University of Moratuwa", category: "web", featured: false, type: "pdf", file: "Certificates/Web_Design_for_Beginners_E-Certificate.pdf" },
+            { title: "JavaScript (Basic) Skill Certificate", issuer: "HackerRank", category: "web", featured: false, type: "pdf", file: "Certificates/javascript_basic certificate.pdf" },
+            { title: "CSS Skill Certificate", issuer: "HackerRank", category: "web", featured: false, type: "pdf", file: "Certificates/css certificate.pdf" },
+            { title: "Web Development", issuer: "Sololearn", category: "web", featured: false, type: "pdf", file: "Certificates/Web Development Sololearn.pdf" },
+
+            { title: "Diploma in English", issuer: "Academic Qualification", category: "academic", featured: false, type: "img", file: "Certificates/Diploma in English.jpg" },
+            { title: "Certificate Course in English", issuer: "Academic Qualification", category: "academic", featured: false, type: "img", file: "Certificates/Certificate Course in English.jpg" },
+            { title: "Introduction to Microsoft Excel", issuer: "Microsoft / Simplilearn", category: "academic", featured: false, type: "pdf", file: "Certificates/Introduction to Microsoft Excel.pdf" },
+            { title: "Getting Started with Microsoft Word", issuer: "Microsoft / Simplilearn", category: "academic", featured: false, type: "pdf", file: "Certificates/Getting Started with Microsoft Word.pdf" }
         ];
 
-        let selectedCategory = 'all';
+        let selectedCategory = 'featured';
         const thumbnailCache = new Map();
 
         function setCertCategory(category, activeBtn) {
@@ -1563,9 +1645,13 @@
             const searchQuery = document.getElementById('cert-search').value.toLowerCase().trim();
 
             const filtered = certificatesData.filter(cert => {
-                const catMatch = selectedCategory === 'all' || cert.category === selectedCategory;
-                const textMatch = cert.title.toLowerCase().includes(searchQuery) || cert.issuer.toLowerCase().includes(searchQuery);
-                return catMatch && textMatch;
+                if (searchQuery) {
+                    return cert.title.toLowerCase().includes(searchQuery) || cert.issuer.toLowerCase().includes(searchQuery);
+                }
+                if (selectedCategory === 'featured') {
+                    return cert.featured === true;
+                }
+                return selectedCategory === 'all' || cert.category === selectedCategory;
             });
 
             grid.innerHTML = '';
